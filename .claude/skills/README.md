@@ -7,6 +7,7 @@
 |---|---|---|---|
 | `youtube/` | [agricidaniel/claude-youtube](https://github.com/agricidaniel/claude-youtube) @84c3fa6 | הסקיל המרכזי: 14 תתי-סקילים (רשימה למטה) | כלום. YouTube API / DataForSEO אופציונליים |
 | `youtube-transcript/` | [michalparkola/tapestry-skills-for-claude-code](https://github.com/michalparkola/tapestry-skills-for-claude-code) @80e1dc5 | מוריד תמלול של כל סרטון (מחקר מתחרים, השראה) | `yt-dlp` (הסקיל מתקין לבד) |
+| `uae-video/` | נבנה מהתהליך שלך | **הסקיל שלך**: מהצעת נושא ועד רינדור ב-Remotion, לפי כל חוקי הערוץ. הפעלה: `/uae-video` או "סרטון הבא" | Remotion, edge-tts, ffmpeg, faster-whisper (כמו היום) |
 | `youtube-full/` | [zeropointrepo/youtube-skills](https://github.com/zeropointrepo/youtube-skills) @4f7994b | חיפוש ביוטיוב, דפדוף בערוצים ופלייליסטים, תמלולים | מפתח `TRANSCRIPT_API_KEY` (חינם: 100 קרדיטים ב-transcriptapi.com). **אופציונלי** |
 
 ## הפקודות של `youtube`
