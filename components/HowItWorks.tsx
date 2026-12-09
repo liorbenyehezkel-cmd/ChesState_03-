@@ -4,11 +4,11 @@ import { Reveal } from "@/components/ui/Reveal";
 import { useI18n } from "@/lib/i18n/provider";
 
 const FUTURE_PARAGRAPHS = [
-  "ChesState is building a next-generation Web3 infrastructure layer for real estate, combining the simplicity of a modern Web2 experience with the capabilities of decentralized financial technology.",
-  "Our architecture is designed around Pure Crypto & Layer 2 infrastructure, smart contracts replacing traditional escrow mechanisms, Decentralized Escrow, hard fund locking, automated milestone-based releases and refunds, and USDC-based settlement infrastructure.",
-  "ChesState also integrates Embedded Wallets, automated On-Ramp and Off-Ramp flows, and programmable financial automation to streamline the movement and settlement of capital.",
-  "Looking ahead, the infrastructure is designed to support Real Estate Tokenization, including ERC-20 token standards, digital ownership structures, and potentially more liquid secondary markets powered by Automated Market Makers (AMMs).",
-  "Our vision is to create a modern infrastructure layer for real-estate investment connecting investors, developers, capital, and blockchain technology through a seamless and accessible experience.",
+  "ChesState is building a next generation Web3 infrastructure layer for real estate, combining the simplicity of a modern Web2 experience with the capabilities of decentralized financial technology.",
+  "Our architecture is designed around Pure Crypto & Layer 2 infrastructure, smart contracts replacing traditional escrow mechanisms, Decentralized Escrow, hard fund locking, automated milestone based releases and refunds, and USDC based settlement infrastructure.",
+  "ChesState also integrates Embedded Wallets, automated On Ramp and Off Ramp flows, and programmable financial automation to streamline the movement and settlement of capital.",
+  "Looking ahead, the infrastructure is designed to support Real Estate Tokenization, including ERC20 token standards, digital ownership structures, and potentially more liquid secondary markets powered by Automated Market Makers (AMMs).",
+  "Our vision is to create a modern infrastructure layer for real estate investment connecting investors, developers, capital, and blockchain technology through a seamless and accessible experience.",
 ];
 
 export function HowItWorks() {

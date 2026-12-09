@@ -161,6 +161,40 @@ html[data-a11y-motion="reduce"] *::after {
   color: #f8f6f0 !important;
 }
 
+/* The light entrepreneur sheet reuses the navy page's cream inks, which
+   vanish on cream: give placeholders and the funding slider navy tones. */
+.entrepreneur-sheet input::placeholder {
+  color: rgba(11, 29, 51, 0.4);
+}
+
+.entrepreneur-sheet .funding-slider {
+  background-image: linear-gradient(
+    to right,
+    #0b1d33 var(--filled, 0%),
+    rgba(11, 29, 51, 0.14) var(--filled, 0%)
+  );
+}
+
+[dir="rtl"] .entrepreneur-sheet .funding-slider {
+  background-image: linear-gradient(
+    to left,
+    #0b1d33 var(--filled, 0%),
+    rgba(11, 29, 51, 0.14) var(--filled, 0%)
+  );
+}
+
+.entrepreneur-sheet .funding-slider::-webkit-slider-thumb {
+  background-color: #f8f6f0;
+  border-color: #0b1d33;
+  box-shadow: 0 1px 4px rgba(11, 29, 51, 0.25);
+}
+
+.entrepreneur-sheet .funding-slider::-moz-range-thumb {
+  background-color: #f8f6f0;
+  border-color: #0b1d33;
+  box-shadow: 0 1px 4px rgba(11, 29, 51, 0.25);
+}
+
 .dashboard-shell[data-role="entrepreneur"] {
   background: #f8f6f0 !important;
   color: #0b1d33 !important;

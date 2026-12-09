@@ -17,11 +17,10 @@ export const en: Dictionary = {
     badge: "Early access · UAE",
     title: "Own a slice of real estate for the price of your morning coffee.",
     subtitle:
-      "ChesState is building fractional access to vetted property projects in the UAE — starting from $9.99, with no crypto wallet, no jargon, and no six-figure minimum.",
-    ctaPrimary: "Register your interest",
-    ctaSecondary: "See how it'll work",
-    microcopy:
-      "Joining the list doesn't invest any money or commit you to anything.",
+      "ChesState is building fractional access to vetted property projects in the UAE, starting from $9.99, with no crypto wallet, no jargon, and no six figure minimum.",
+    optionsLabel: "Choose how to start",
+    joinCta: "Join The List",
+    exploreCta: "Start Exploring",
   },
   example: {
     eyebrow: "Illustrative example",
@@ -33,7 +32,7 @@ export const en: Dictionary = {
     stakeRecorded: "Digital stake recorded",
     projectFunding: "Project funding",
     progressLabel: "Project funding progress",
-    caption: "Sample interface — not a live listing or an available investment.",
+    caption: "Sample interface. Not a live listing or an available investment.",
   },
   trust: {
     sectionLabel: "What ChesState is planning",
@@ -53,7 +52,7 @@ export const en: Dictionary = {
     title: "Tired of the old real estate game.",
     subtitle:
       "the bureaucracy, the middlemen, and the millions it takes just to “get on the board”?",
-    body: "ChesState is changing the way the world invests in real estate. Through smart contracts and fractional investing, gain access to income-generating properties in the world's hottest markets.",
+    body: "ChesState is changing the way the world invests in real estate. Through smart contracts and fractional investing, gain access to income generating properties in the world's hottest markets.",
     highlight: "Starting at just $9.99! Isn't CRAZY?!",
     statement: "Think ahead. Make your move. Change the game.",
   },
@@ -70,7 +69,7 @@ For your protection, we will not accept a single dollar of investment until all 
       },
       {
         question: "How would my money be protected?",
-        answer: `Investor funds are held in smart-contract escrow and released only when predefined project milestones are met, not handed to developers upfront.
+        answer: `Investor funds are held in smart contract escrow and released only when predefined project milestones are met, not handed to developers upfront.
 
 Your ownership is recorded on chain, creating a transparent, auditable record, while reducing certain counterparty risks.
 
@@ -86,9 +85,9 @@ Nothing here is a forecast, target, or guarantee.`,
       },
       {
         question: "Can I sell my stake or take my money out early?",
-        answer: `Plan on the answer being no. Real estate is a long-term, illiquid asset, and your stake should be treated the same way — money you can leave in place for the full life of the project.
+        answer: `Plan on the answer being no. Real estate is a long term, illiquid asset, and your stake should be treated the same way: money you can leave in place for the full life of the project.
 
-We intend to allow stakes to be transferred, and recording ownership on-chain is what makes that technically possible. But no secondary market exists today, and even once one does, there is no guarantee a buyer will be there at the time or the price you want.`,
+We intend to allow stakes to be transferred, and recording ownership on chain is what makes that technically possible. But no secondary market exists today, and even once one does, there is no guarantee a buyer will be there at the time or the price you want.`,
       },
       {
         question: "What fees will ChesState charge?",
@@ -115,7 +114,7 @@ Every project will publish its fees in full before you commit anything, so you c
   modal: {
     title: "Register your interest",
     description:
-      "Add your email and mobile number, with your country code, and we'll let you know when ChesState opens to early access in the UAE.",
+      "We'll let you know when ChesState opens to early access in the UAE.",
     emailLabel: "Email address",
     emailPlaceholder: "you@example.com",
     phoneLabel: "Mobile number",
@@ -134,15 +133,16 @@ Every project will publish its fees in full before you commit anything, so you c
     close: "Close",
     consent:
       "I agree to the Terms of use and Privacy policy, and I consent to ChesState storing my contact details for the waitlist.",
+    justVisiting: "Just Visiting",
   },
   entrepreneurs: {
-    metaTitle: "For Entrepreneurs — ChesState",
+    metaTitle: "For Entrepreneurs",
     metaDescription:
       "Bring a property project to ChesState. Tell us the asset type, the raise you need, and where it is, then create your entrepreneur account.",
     eyebrow: "For Entrepreneurs",
     title: "Bring your project to ChesState.",
     intro:
-      "Tell us what you're building and how much you need to raise. Every question below is optional — answer what you can now and fill in the rest later from your dashboard.",
+      "Tell us what you're building and how much you need to raise. Every question below is optional. Answer what you can now and fill in the rest later from your dashboard.",
     optional: "optional",
     required: "required",
     projectSectionTitle: "Your project",
@@ -162,7 +162,7 @@ Every project will publish its fees in full before you commit anything, so you c
     },
     fundingLabel: "Funding required",
     fundingHelp:
-      "Type an amount or drag the slider — whichever you use, the other follows.",
+      "Type an amount or drag the slider. Whichever you use, the other follows.",
     fundingSliderLabel: "Funding required, in US dollars",
     locationSectionTitle: "Location",
     cityLabel: "City",
@@ -170,6 +170,7 @@ Every project will publish its fees in full before you commit anything, so you c
     neighborhoodLabel: "Neighbourhood",
     neighborhoodPlaceholder: "Select a neighbourhood",
     neighborhoodPickCityFirst: "Choose a city first",
+    otherOption: "Other",
     accountSectionTitle: "Your account",
     accountHelp:
       "This creates your entrepreneur account, which is kept entirely separate from the investor waiting list.",
@@ -190,7 +191,7 @@ Every project will publish its fees in full before you commit anything, so you c
     errorPassword: "Your password must be at least 8 characters.",
     errorTaken: "An account already exists for this email. Try signing in.",
     errorNotConfigured:
-      "Sign-ups aren't connected yet. Add your Supabase keys to .env.local to enable them.",
+      "Registrations aren't connected yet. Add your Supabase keys to .env.local to enable them.",
     haveAccount: "Already have an account?",
     signIn: "Sign in",
     backHome: "Back to home",

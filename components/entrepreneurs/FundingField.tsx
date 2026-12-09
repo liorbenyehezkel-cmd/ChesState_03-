@@ -97,7 +97,7 @@ export function FundingField({
       <div className="mt-2 flex items-center justify-between font-sans text-[12px] text-cream/45">
         <span dir="ltr">$50K</span>
         <span className="text-[13px] font-medium text-cream/80" dir="ltr">
-          {formatted ?? "—"}
+          {formatted ?? "\u00A0"}
         </span>
         <span dir="ltr">$50M</span>
       </div>

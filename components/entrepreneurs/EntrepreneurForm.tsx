@@ -3,8 +3,10 @@
 import Link from "next/link";
 import { useId, useMemo, useState, type FormEvent } from "react";
 import { Button } from "@/components/ui/Button";
+import { ChevronIcon, SelectMenu, type SelectMenuOption } from "@/components/ui/SelectMenu";
 import { useI18n } from "@/lib/i18n/provider";
 import { propertyTypeKeys } from "@/lib/i18n/types";
+import { cn } from "@/lib/cn";
 import { neighborhoodsFor, uaeCities } from "@/lib/uae-locations";
 import { FundingField } from "./FundingField";
 import { OptionalTag } from "./OptionalTag";
@@ -14,7 +16,10 @@ type Status = "idle" | "submitting" | "success" | "error";
 const fieldClass =
   "min-h-[44px] w-full rounded-full border border-cream/20 bg-cream/[0.06] px-4 text-start font-sans text-[15px] text-cream placeholder:text-cream/35 focus:border-cream/50 focus:bg-cream/10";
 
-const selectClass = `${fieldClass} cursor-pointer appearance-none pe-10`;
+const selectClass = `${fieldClass} flex cursor-pointer items-center gap-3 transition duration-200 ease-out hover:border-cream/40 aria-expanded:border-cream/50 disabled:cursor-not-allowed disabled:opacity-50`;
+
+/** Stored as-is for both city and neighbourhood when nothing listed fits. */
+const OTHER = "Other";
 
 export function EntrepreneurForm() {
   const { t, locale } = useI18n();
@@ -31,12 +36,42 @@ export function EntrepreneurForm() {
   const [errorMessage, setErrorMessage] = useState("");
 
   const propertyTypeId = useId();
+  const propertyTypeLabelId = useId();
+  const cityLabelId = useId();
+  const neighborhoodLabelId = useId();
   const cityId = useId();
   const neighborhoodId = useId();
   const emailId = useId();
   const passwordId = useId();
 
-  const neighborhoods = useMemo(() => neighborhoodsFor(city), [city]);
+  const propertyTypeOptions = useMemo<SelectMenuOption[]>(
+    () => [
+      { value: "", label: t.entrepreneurs.propertyTypePlaceholder },
+      ...propertyTypeKeys.map((key) => ({
+        value: key,
+        label: t.entrepreneurs.propertyTypes[key],
+      })),
+    ],
+    [t],
+  );
+
+  const cityOptions = useMemo<SelectMenuOption[]>(
+    () => [
+      { value: "", label: t.entrepreneurs.cityPlaceholder },
+      ...uaeCities.map((entry) => ({ value: entry.city, label: entry.city })),
+      { value: OTHER, label: t.entrepreneurs.otherOption },
+    ],
+    [t],
+  );
+
+  const neighborhoodOptions = useMemo<SelectMenuOption[]>(
+    () => [
+      { value: "", label: t.entrepreneurs.neighborhoodPlaceholder },
+      ...neighborhoodsFor(city).map((name) => ({ value: name, label: name })),
+      { value: OTHER, label: t.entrepreneurs.otherOption },
+    ],
+    [city, t],
+  );
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -128,6 +163,7 @@ export function EntrepreneurForm() {
         <div>
           <div className="flex items-center justify-between gap-3">
             <label
+              id={propertyTypeLabelId}
               htmlFor={propertyTypeId}
               className="font-sans text-sm font-medium text-cream"
             >
@@ -135,24 +171,18 @@ export function EntrepreneurForm() {
             </label>
             <OptionalTag />
           </div>
-          <div className="relative mt-3">
-            <select
-              id={propertyTypeId}
-              value={propertyType}
-              onChange={(event) => setPropertyType(event.target.value)}
-              className={selectClass}
-            >
-              <option value="" className="text-navy">
-                {t.entrepreneurs.propertyTypePlaceholder}
-              </option>
-              {propertyTypeKeys.map((key) => (
-                <option key={key} value={key} className="text-navy">
-                  {t.entrepreneurs.propertyTypes[key]}
-                </option>
-              ))}
-            </select>
-            <SelectChevron />
-          </div>
+          <SelectMenu
+            id={propertyTypeId}
+            labelledBy={propertyTypeLabelId}
+            value={propertyType}
+            options={propertyTypeOptions}
+            onChange={setPropertyType}
+            className="mt-3"
+            triggerClassName={selectClass}
+            renderTrigger={(selected, open) => (
+              <SelectTrigger selected={selected} open={open} />
+            )}
+          />
         </div>
 
         <FundingField value={funding} onChange={setFunding} />
@@ -167,6 +197,7 @@ export function EntrepreneurForm() {
           <div>
             <div className="flex items-center justify-between gap-3">
               <label
+                id={cityLabelId}
                 htmlFor={cityId}
                 className="font-sans text-sm font-medium text-cream"
               >
@@ -174,32 +205,27 @@ export function EntrepreneurForm() {
               </label>
               <OptionalTag />
             </div>
-            <div className="relative mt-3">
-              <select
-                id={cityId}
-                value={city}
-                onChange={(event) => {
-                  setCity(event.target.value);
-                  setNeighborhood("");
-                }}
-                className={selectClass}
-              >
-                <option value="" className="text-navy">
-                  {t.entrepreneurs.cityPlaceholder}
-                </option>
-                {uaeCities.map((entry) => (
-                  <option key={entry.city} value={entry.city} className="text-navy">
-                    {entry.city}
-                  </option>
-                ))}
-              </select>
-              <SelectChevron />
-            </div>
+            <SelectMenu
+              id={cityId}
+              labelledBy={cityLabelId}
+              value={city}
+              options={cityOptions}
+              onChange={(next) => {
+                setCity(next);
+                setNeighborhood("");
+              }}
+              className="mt-3"
+              triggerClassName={selectClass}
+              renderTrigger={(selected, open) => (
+                <SelectTrigger selected={selected} open={open} />
+              )}
+            />
           </div>
 
           <div>
             <div className="flex items-center justify-between gap-3">
               <label
+                id={neighborhoodLabelId}
                 htmlFor={neighborhoodId}
                 className="font-sans text-sm font-medium text-cream"
               >
@@ -207,27 +233,25 @@ export function EntrepreneurForm() {
               </label>
               <OptionalTag />
             </div>
-            <div className="relative mt-3">
-              <select
-                id={neighborhoodId}
-                value={neighborhood}
-                disabled={city === ""}
-                onChange={(event) => setNeighborhood(event.target.value)}
-                className={`${selectClass} disabled:cursor-not-allowed disabled:opacity-50`}
-              >
-                <option value="" className="text-navy">
-                  {city === ""
-                    ? t.entrepreneurs.neighborhoodPickCityFirst
-                    : t.entrepreneurs.neighborhoodPlaceholder}
-                </option>
-                {neighborhoods.map((name) => (
-                  <option key={name} value={name} className="text-navy">
-                    {name}
-                  </option>
-                ))}
-              </select>
-              <SelectChevron />
-            </div>
+            <SelectMenu
+              id={neighborhoodId}
+              labelledBy={neighborhoodLabelId}
+              value={neighborhood}
+              options={neighborhoodOptions}
+              onChange={setNeighborhood}
+              disabled={city === ""}
+              className="mt-3"
+              triggerClassName={selectClass}
+              renderTrigger={(selected, open) => (
+                <SelectTrigger
+                  selected={selected}
+                  open={open}
+                  placeholder={
+                    city === "" ? t.entrepreneurs.neighborhoodPickCityFirst : undefined
+                  }
+                />
+              )}
+            />
           </div>
         </div>
       </fieldset>
@@ -355,22 +379,29 @@ export function EntrepreneurForm() {
   );
 }
 
-function SelectChevron() {
+/** Closed state of a questionnaire dropdown: matches the text fields. */
+function SelectTrigger({
+  selected,
+  open,
+  placeholder,
+}: {
+  selected: SelectMenuOption | undefined;
+  open: boolean;
+  placeholder?: string;
+}) {
+  const empty = !selected || selected.value === "";
   return (
-    <svg
-      viewBox="0 0 12 12"
-      fill="none"
-      aria-hidden="true"
-      className="pointer-events-none absolute end-4 top-1/2 h-3 w-3 -translate-y-1/2 text-cream/50"
-    >
-      <path
-        d="M2.5 4.5L6 8l3.5-3.5"
-        stroke="currentColor"
-        strokeWidth="1.5"
-        strokeLinecap="round"
-        strokeLinejoin="round"
+    <>
+      <span className={cn("min-w-0 flex-1 truncate text-start", empty && "opacity-50")}>
+        {placeholder ?? selected?.label}
+      </span>
+      <ChevronIcon
+        className={cn(
+          "h-3 w-3 shrink-0 opacity-50 transition-transform duration-200",
+          open && "rotate-180",
+        )}
       />
-    </svg>
+    </>
   );
 }
 

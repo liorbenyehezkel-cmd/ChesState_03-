@@ -1,7 +1,7 @@
 import Link from "next/link";
 import type { Metadata } from "next";
 import { EntrepreneurForm } from "@/components/entrepreneurs/EntrepreneurForm";
-import { LanguageSwitcher } from "@/components/LanguageSwitcher";
+import { PublicLanguageSwitcher } from "@/components/PublicLanguageSwitcher";
 import { Logo } from "@/components/ui/Logo";
 import { getTranslations } from "@/lib/i18n/server";
 
@@ -25,7 +25,7 @@ export default function EntrepreneursPage() {
             <Logo tone="navy" />
           </Link>
           <div className="flex items-center gap-3">
-            <LanguageSwitcher tone="navy" />
+            <PublicLanguageSwitcher />
             <Link
               href="/"
               prefetch={false}
@@ -38,17 +38,18 @@ export default function EntrepreneursPage() {
       </header>
 
       <main className="section-shell pb-24 pt-14 sm:pt-20">
-        <div className="max-w-[46rem]">
+        <div className="mx-auto max-w-[46rem] text-center">
           <span className="eyebrow text-cream">{t.entrepreneurs.eyebrow}</span>
-          <h1 className="mt-5 max-w-[20ch] font-serif text-[32px] leading-[1.1] tracking-[-0.01em] sm:text-[44px] lg:text-[50px]">
+          <span aria-hidden="true" className="mx-auto mt-4 block h-px w-10 bg-gold" />
+          <h1 className="mx-auto mt-5 max-w-[20ch] font-serif text-[32px] leading-[1.1] tracking-[-0.01em] sm:text-[44px] lg:text-[50px]">
             {t.entrepreneurs.title}
           </h1>
-          <p className="mt-6 max-w-[58ch] font-sans text-[16px] leading-relaxed text-cream/65 sm:text-[17px]">
+          <p className="mx-auto mt-6 max-w-[58ch] font-sans text-[16px] leading-relaxed text-cream/65 sm:text-[17px]">
             {t.entrepreneurs.intro}
           </p>
         </div>
 
-        <div className="mt-14 max-w-[40rem]">
+        <div className="mx-auto mt-14 max-w-[40rem]">
           <EntrepreneurForm />
         </div>
       </main>

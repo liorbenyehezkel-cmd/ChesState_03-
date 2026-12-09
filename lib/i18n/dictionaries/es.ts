@@ -18,10 +18,9 @@ export const es: Dictionary = {
     title: "Posee una parte del sector inmobiliario por el precio de tu café de la mañana.",
     subtitle:
       "ChesState está construyendo el acceso fraccionado a proyectos inmobiliarios verificados en los Emiratos Árabes Unidos: desde 9,99 $, sin monedero cripto, sin tecnicismos y sin mínimos de seis cifras.",
-    ctaPrimary: "Registra tu interés",
-    ctaSecondary: "Descubre cómo funcionará",
-    microcopy:
-      "Unirte a la lista no invierte tu dinero ni te compromete a nada.",
+    optionsLabel: "Elige cómo empezar",
+    joinCta: "Unirme a la lista",
+    exploreCta: "Empezar a explorar",
   },
   example: {
     eyebrow: "Ejemplo ilustrativo",
@@ -117,7 +116,7 @@ Cada proyecto publicará sus comisiones íntegras antes de que te comprometas a 
   modal: {
     title: "Registra tu interés",
     description:
-      "Deja tu correo electrónico y te avisaremos cuando ChesState abra el acceso anticipado en los EAU.",
+      "Te avisaremos cuando ChesState abra el acceso anticipado en los EAU.",
     emailLabel: "Correo electrónico",
     emailPlaceholder: "tu@ejemplo.com",
     phoneLabel: "Número de móvil",
@@ -136,9 +135,10 @@ Cada proyecto publicará sus comisiones íntegras antes de que te comprometas a 
     close: "Cerrar",
     consent:
       "Acepto los Términos de uso y la Política de privacidad, y consiento que ChesState guarde mis datos de contacto para la lista de espera.",
+    justVisiting: "Solo estoy mirando",
   },
   entrepreneurs: {
-    metaTitle: "Para emprendedores — ChesState",
+    metaTitle: "Para emprendedores",
     metaDescription:
       "Presenta tu proyecto inmobiliario a ChesState. Cuéntanos el tipo de activo, la financiación que necesitas y dónde está, y crea tu cuenta de emprendedor.",
     eyebrow: "Para emprendedores",
@@ -172,6 +172,7 @@ Cada proyecto publicará sus comisiones íntegras antes de que te comprometas a 
     neighborhoodLabel: "Barrio",
     neighborhoodPlaceholder: "Selecciona un barrio",
     neighborhoodPickCityFirst: "Elige primero una ciudad",
+    otherOption: "Otro",
     accountSectionTitle: "Tu cuenta",
     accountHelp:
       "Esto crea tu cuenta de emprendedor, que se mantiene totalmente separada de la lista de espera de inversores.",

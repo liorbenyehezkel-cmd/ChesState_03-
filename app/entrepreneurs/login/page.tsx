@@ -1,7 +1,7 @@
 import Link from "next/link";
 import type { Metadata } from "next";
 import { LoginForm } from "@/components/entrepreneurs/LoginForm";
-import { LanguageSwitcher } from "@/components/LanguageSwitcher";
+import { PublicLanguageSwitcher } from "@/components/PublicLanguageSwitcher";
 import { Logo } from "@/components/ui/Logo";
 import { getTranslations } from "@/lib/i18n/server";
 
@@ -20,7 +20,7 @@ export default function EntrepreneurLoginPage() {
           <Link href="/" prefetch={false} aria-label={t.nav.home}>
             <Logo tone="navy" />
           </Link>
-          <LanguageSwitcher tone="navy" />
+          <PublicLanguageSwitcher />
         </div>
       </header>
 

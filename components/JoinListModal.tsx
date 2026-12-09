@@ -1,6 +1,7 @@
 "use client";
 
 import { AnimatePresence, motion } from "framer-motion";
+import { useRouter } from "next/navigation";
 import { useEffect, useId, useRef, useState, type FormEvent } from "react";
 import { Button, ButtonLink } from "@/components/ui/Button";
 import { saveContact } from "@/lib/dashboard/contact";
@@ -10,6 +11,9 @@ import { countries, nationalDigits } from "@/lib/phone";
 
 type Status = "idle" | "submitting" | "success" | "error";
 
+/** Where both "Join the list" and "Just Visiting" lead from the public site. */
+const PLATFORM_HOME = "/dashboard/explore";
+
 export function JoinListModal({
   isOpen,
   onClose,
@@ -17,6 +21,7 @@ export function JoinListModal({
   isOpen: boolean;
   onClose: () => void;
 }) {
+  const router = useRouter();
   const [email, setEmail] = useState("");
   const [iso, setIso] = useState("ae");
   const [phone, setPhone] = useState("");
@@ -138,7 +143,7 @@ export function JoinListModal({
           source: attribution.source,
         },
       });
-      window.location.assign("/dashboard/explore");
+      window.location.assign(PLATFORM_HOME);
     } catch (error) {
       console.error("[join-list] submit error:", error);
       setStatus("error");
@@ -223,7 +228,7 @@ export function JoinListModal({
                   {t.modal.successBody}
                 </p>
                 <div className="mt-6 flex flex-col gap-3">
-                  <ButtonLink href="/dashboard/explore" className="w-full">
+                  <ButtonLink href={PLATFORM_HOME} className="w-full">
                     {t.modal.enterPlatform}
                   </ButtonLink>
                   <Button variant="secondary" className="w-full" onClick={onClose}>
@@ -321,20 +326,30 @@ export function JoinListModal({
                     </p>
                   )}
 
-        <Button
-          type="submit"
-          className="mt-4 w-full"
-          disabled={status === "submitting" || !agreed}
-        >
+                  <Button
+                    type="submit"
+                    className="mt-4 w-full"
+                    disabled={status === "submitting" || !agreed}
+                  >
                     {status === "submitting"
                       ? t.modal.submitting
                       : t.modal.submit}
                   </Button>
                 </form>
 
-                <p className="mt-4 text-center text-[13px] leading-relaxed text-muted">
-                  {t.modal.reassurance}
-                </p>
+                {/* Outside the form on purpose: it never asks for any details. */}
+                <Button
+                  type="button"
+                  variant="secondary"
+                  className="mt-3 w-full"
+                  disabled={status === "submitting"}
+                  onClick={() => {
+                    onClose();
+                    router.push(PLATFORM_HOME);
+                  }}
+                >
+                  {t.modal.justVisiting}
+                </Button>
               </>
             )}
           </motion.div>
