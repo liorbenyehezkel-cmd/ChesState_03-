@@ -45,9 +45,9 @@ export type Dictionary = {
     badge: string;
     title: string;
     subtitle: string;
-    ctaPrimary: string;
-    ctaSecondary: string;
-    microcopy: string;
+    optionsLabel: string;
+    joinCta: string;
+    exploreCta: string;
   };
   example: {
     eyebrow: string;
@@ -111,6 +111,7 @@ export type Dictionary = {
     done: string;
     close: string;
     consent: string;
+    justVisiting: string;
   };
   entrepreneurs: {
     metaTitle: string;
@@ -133,6 +134,7 @@ export type Dictionary = {
     neighborhoodLabel: string;
     neighborhoodPlaceholder: string;
     neighborhoodPickCityFirst: string;
+    otherOption: string;
     accountSectionTitle: string;
     accountHelp: string;
     emailLabel: string;

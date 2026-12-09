@@ -1,12 +1,16 @@
 "use client";
 
+import Link from "next/link";
 import { Badge } from "@/components/ui/Badge";
-import { Button, ButtonLink } from "@/components/ui/Button";
 import { Card } from "@/components/ui/Card";
 import { ProgressBar } from "@/components/ui/ProgressBar";
 import { Reveal } from "@/components/ui/Reveal";
 import { useWaitlist } from "@/components/WaitlistProvider";
 import { useI18n } from "@/lib/i18n/provider";
+
+/** Both hero options share one size and shape; only the colours differ. */
+const optionClass =
+  "flex h-[52px] w-full items-center justify-center rounded-[10px] px-6 font-sans text-[15px] font-medium transition duration-200 ease-out";
 
 export function Hero() {
   const { open } = useWaitlist();
@@ -26,16 +30,26 @@ export function Hero() {
             {t.hero.subtitle}
           </p>
 
-          <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
-            <Button onClick={open}>{t.hero.ctaPrimary}</Button>
-            <ButtonLink href="#how-it-works" variant="secondary">
-              {t.hero.ctaSecondary}
-            </ButtonLink>
+          <div
+            role="group"
+            aria-label={t.hero.optionsLabel}
+            className="mt-8 flex w-full flex-col gap-3 sm:max-w-[360px]"
+          >
+            <button
+              type="button"
+              onClick={open}
+              className={`${optionClass} border border-navy bg-navy text-white hover:bg-navy/90`}
+            >
+              {t.hero.joinCta}
+            </button>
+            <Link
+              href="/dashboard/explore"
+              prefetch={false}
+              className={`${optionClass} border border-navy/20 bg-white text-navy hover:border-navy/40`}
+            >
+              {t.hero.exploreCta}
+            </Link>
           </div>
-
-          <p className="mt-5 text-[13px] leading-relaxed text-muted">
-            {t.hero.microcopy}
-          </p>
         </Reveal>
 
         <Reveal delay={0.12}>

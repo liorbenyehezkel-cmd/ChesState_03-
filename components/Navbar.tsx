@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useState } from "react";
-import { LanguageSwitcher } from "@/components/LanguageSwitcher";
+import { PublicLanguageSwitcher } from "@/components/PublicLanguageSwitcher";
 import { Button } from "@/components/ui/Button";
 import { Logo } from "@/components/ui/Logo";
 import { useWaitlist } from "@/components/WaitlistProvider";
@@ -68,8 +68,8 @@ export function Navbar() {
             ))}
           </ul>
 
-          <LanguageSwitcher compact className="sm:hidden" />
-          <LanguageSwitcher className="hidden sm:block" />
+          <PublicLanguageSwitcher compact className="sm:hidden" />
+          <PublicLanguageSwitcher className="hidden sm:block" />
 
           <Button size="sm" onClick={open}>
             {t.nav.registerInterest}

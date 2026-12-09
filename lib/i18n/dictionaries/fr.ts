@@ -17,11 +17,10 @@ export const fr: Dictionary = {
     badge: "Accès anticipé · EAU",
     title: "Possédez une part d'immobilier pour le prix de votre café du matin.",
     subtitle:
-      "ChesState construit un accès fractionné à des projets immobiliers vérifiés aux Émirats arabes unis — à partir de 9,99 $, sans portefeuille crypto, sans jargon et sans ticket d'entrée à six chiffres.",
-    ctaPrimary: "Manifestez votre intérêt",
-    ctaSecondary: "Découvrir le fonctionnement",
-    microcopy:
-      "Rejoindre la liste n'investit aucun argent et ne vous engage à rien.",
+      "ChesState construit un accès fractionné à des projets immobiliers vérifiés aux Émirats arabes unis, à partir de 9,99 $, sans portefeuille crypto, sans jargon et sans ticket d'entrée à six chiffres.",
+    optionsLabel: "Choisissez comment commencer",
+    joinCta: "Rejoindre la liste",
+    exploreCta: "Commencer la visite",
   },
   example: {
     eyebrow: "Exemple illustratif",
@@ -34,7 +33,7 @@ export const fr: Dictionary = {
     projectFunding: "Financement du projet",
     progressLabel: "Avancement du financement du projet",
     caption:
-      "Interface d'exemple — il ne s'agit ni d'une annonce réelle ni d'un investissement disponible.",
+      "Interface d'exemple : il ne s'agit ni d'une annonce réelle ni d'un investissement disponible.",
   },
   trust: {
     sectionLabel: "Ce que prépare ChesState",
@@ -62,15 +61,15 @@ export const fr: Dictionary = {
     title: "Questions",
     items: [
       {
-        question: "ChesState est-elle régulée ?",
+        question: "Quel est le cadre réglementaire de ChesState ?",
         answer: `Cette page sert uniquement à recueillir les manifestations d'intérêt du public et son exploitation est licite. Rien sur cette page ne constitue une offre ou une sollicitation d'achat de titres financiers.
 
-Le produit d'investissement lui-même ne sera lancé que dans le cadre des agréments et des régimes d'offre exigés aux Émirats arabes unis. Les autorisations correspondantes sont en cours et proches d'aboutir.
+Le produit d'investissement en tant que tel ne sera lancé que dans le cadre des agréments et des régimes d'offre exigés aux Émirats arabes unis. Les autorisations correspondantes sont en cours et proches d'aboutir.
 
 Pour votre protection, nous n'accepterons pas un seul dollar d'investissement tant que l'ensemble des agréments et licences requis ne seront pas en place.`,
       },
       {
-        question: "Comment mon argent serait-il protégé ?",
+        question: "Quelle protection pour mon argent ?",
         answer: `Les fonds des investisseurs sont placés sous séquestre via un contrat intelligent et ne sont débloqués que lorsque des jalons du projet définis à l'avance sont atteints, plutôt que versés d'emblée aux promoteurs.
 
 Votre propriété est inscrite sur la chaîne, ce qui crée un registre transparent et auditable, tout en réduisant certains risques de contrepartie.
@@ -78,7 +77,7 @@ Votre propriété est inscrite sur la chaîne, ce qui crée un registre transpar
 La valeur de l'immobilier peut monter comme baisser, et les projets peuvent subir des retards ou échouer. Si un projet n'atteint pas les jalons définis, le dispositif prévoit la restitution des fonds éligibles des investisseurs.`,
       },
       {
-        question: "À quel type de rendement dois-je m'attendre ?",
+        question: "Quel type de rendement attendre ?",
         answer: `Le rendement dépendra entièrement du projet concerné, des conditions de marché, du calendrier et des coûts. Il existe toujours un risque réel de perdre de l'argent.
 
 Pour chaque projet, nous communiquerons ses hypothèses, ses frais et ses principaux risques afin que vous puissiez l'évaluer sur ses propres mérites.
@@ -86,13 +85,13 @@ Pour chaque projet, nous communiquerons ses hypothèses, ses frais et ses princi
 Rien ici ne constitue une prévision, un objectif ou une garantie.`,
       },
       {
-        question: "Puis-je vendre ma part ou récupérer mon argent par anticipation ?",
+        question: "Vendre ma part ou récupérer mon argent par anticipation : c'est possible ?",
         answer: `Partez du principe que la réponse est non. L'immobilier est un actif illiquide et de long terme, et votre part doit être envisagée de la même manière : de l'argent que vous pouvez laisser immobilisé pendant toute la durée du projet.
 
 Nous comptons permettre la cession des parts, et l'inscription de la propriété sur la chaîne est précisément ce qui le rend techniquement possible. Mais aucun marché secondaire n'existe aujourd'hui et, même lorsqu'il existera, rien ne garantit qu'un acheteur se présentera au moment ou au prix souhaités.`,
       },
       {
-        question: "Quels frais ChesState appliquera-t-elle ?",
+        question: "Quels seront les frais de ChesState ?",
         answer: `La grille tarifaire n'est pas arrêtée.
 
 Nous prévoyons aujourd'hui des frais de plateforme d'environ 1 %, mais ce chiffre n'est pas encore définitif et peut évoluer.
@@ -100,8 +99,8 @@ Nous prévoyons aujourd'hui des frais de plateforme d'environ 1 %, mais ce chiff
 Chaque projet publiera l'intégralité de ses frais avant que vous ne vous engagiez, afin que vous puissiez juger si les conditions en valent la peine.`,
       },
       {
-        question: "Dois-je comprendre la crypto ?",
-        answer: `Non. C'est tout l'intérêt. Vous vous inscrivez avec une adresse e-mail et vous payez par carte ou par virement bancaire, comme sur n'importe quelle application d'épargne ou d'investissement. Des contrats intelligents fonctionnent en arrière-plan pour gérer le séquestre et enregistrer la propriété, mais vous n'aurez jamais besoin d'un portefeuille, d'une phrase de récupération ou d'un compte sur une plateforme d'échange pour utiliser ChesState.`,
+        question: "Besoin de comprendre la crypto ?",
+        answer: `Non. C'est tout l'intérêt. Vous vous inscrivez avec une adresse email et vous payez par carte ou par virement bancaire, comme sur n'importe quelle application d'épargne ou d'investissement. Des contrats intelligents fonctionnent en coulisses pour gérer le séquestre et enregistrer la propriété, mais vous n'aurez jamais besoin d'un portefeuille, d'une phrase de récupération ou d'un compte sur une plateforme d'échange pour utiliser ChesState.`,
       },
     ],
   },
@@ -116,8 +115,8 @@ Chaque projet publiera l'intégralité de ses frais avant que vous ne vous engag
   modal: {
     title: "Manifestez votre intérêt",
     description:
-      "Indiquez votre e-mail et nous vous préviendrons dès l'ouverture de l'accès anticipé de ChesState aux EAU.",
-    emailLabel: "Adresse e-mail",
+      "Nous vous préviendrons dès l'ouverture de l'accès anticipé de ChesState aux EAU.",
+    emailLabel: "Adresse email",
     emailPlaceholder: "vous@exemple.com",
     phoneLabel: "Numéro de mobile",
     phonePlaceholder: "50 123 4567",
@@ -135,15 +134,16 @@ Chaque projet publiera l'intégralité de ses frais avant que vous ne vous engag
     close: "Fermer",
     consent:
       "J'accepte les conditions d'utilisation et la politique de confidentialité, et je consens à ce que ChesState conserve mes coordonnées pour la liste d'attente.",
+    justVisiting: "Je ne fais que passer",
   },
   entrepreneurs: {
-    metaTitle: "Pour les porteurs de projet — ChesState",
+    metaTitle: "Pour les porteurs de projet",
     metaDescription:
       "Présentez votre projet immobilier à ChesState. Indiquez le type d'actif, le montant à lever et sa localisation, puis créez votre compte porteur de projet.",
     eyebrow: "Pour les porteurs de projet",
     title: "Présentez votre projet à ChesState.",
     intro:
-      "Dites-nous ce que vous construisez et le montant dont vous avez besoin. Toutes les questions ci-dessous sont facultatives : répondez à ce que vous pouvez dès maintenant et complétez le reste plus tard depuis votre tableau de bord.",
+      "Présentez ce que vous construisez et le montant dont vous avez besoin. Toutes les questions suivantes sont facultatives : répondez à ce que vous pouvez dès maintenant et complétez le reste plus tard depuis votre tableau de bord.",
     optional: "facultatif",
     required: "obligatoire",
     projectSectionTitle: "Votre projet",
@@ -163,7 +163,7 @@ Chaque projet publiera l'intégralité de ses frais avant que vous ne vous engag
     },
     fundingLabel: "Financement requis",
     fundingHelp:
-      "Saisissez un montant ou faites glisser le curseur — l'un suit toujours l'autre.",
+      "Saisissez un montant ou faites glisser le curseur : l'un suit toujours l'autre.",
     fundingSliderLabel: "Financement requis, en dollars américains",
     locationSectionTitle: "Localisation",
     cityLabel: "Ville",
@@ -171,10 +171,11 @@ Chaque projet publiera l'intégralité de ses frais avant que vous ne vous engag
     neighborhoodLabel: "Quartier",
     neighborhoodPlaceholder: "Sélectionnez un quartier",
     neighborhoodPickCityFirst: "Choisissez d'abord une ville",
+    otherOption: "Autre",
     accountSectionTitle: "Votre compte",
     accountHelp:
       "Cela crée votre compte porteur de projet, entièrement distinct de la liste d'attente des investisseurs.",
-    emailLabel: "Adresse e-mail",
+    emailLabel: "Adresse email",
     emailPlaceholder: "vous@entreprise.com",
     passwordLabel: "Mot de passe",
     passwordPlaceholder: "8 caractères minimum",
@@ -185,9 +186,9 @@ Chaque projet publiera l'intégralité de ses frais avant que vous ne vous engag
     submitting: "Création du compte…",
     successTitle: "Consultez votre boîte mail.",
     successBody:
-      "Nous avons envoyé un lien de confirmation à votre adresse e-mail. Ouvrez-le pour activer votre compte, puis connectez-vous pour consulter ou modifier les détails de votre projet.",
+      "Nous avons envoyé un lien de confirmation à votre adresse email. Ouvrez ce lien pour activer votre compte, puis revenez vous connecter pour consulter ou modifier les détails de votre projet.",
     errorGeneric: "Une erreur s'est produite. Veuillez réessayer.",
-    errorEmail: "Saisissez une adresse e-mail valide.",
+    errorEmail: "Saisissez une adresse email valide.",
     errorPassword: "Votre mot de passe doit comporter au moins 8 caractères.",
     errorTaken:
       "Un compte existe déjà pour cette adresse. Essayez de vous connecter.",

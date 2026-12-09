@@ -47,7 +47,7 @@ export function CookieConsent() {
     <div className="fixed inset-x-0 bottom-0 z-[60] p-3">
       <div className="mx-auto flex max-w-3xl items-center gap-3 rounded-2xl border border-border bg-card px-4 py-3 shadow-card">
         <p className="min-w-0 flex-1 font-sans text-[13px] leading-snug text-muted">
-          Necessary cookies only — language, session, and security.{" "}
+          Necessary cookies only: language, session, and security.{" "}
           <Link href="/legal/cookies" className="text-navy underline underline-offset-2">
             Cookie policy
           </Link>
