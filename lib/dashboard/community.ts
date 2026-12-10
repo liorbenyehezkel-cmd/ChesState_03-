@@ -114,7 +114,7 @@ export const starterMessages: CommunityMessage[] = [
   {
     id: "m2",
     personId: "omar",
-    body: "Layla — same. I only look at projects where the hold returns the money if the raise misses the date.",
+    body: "Layla, same. I only look at projects where the hold returns the money if the raise misses the date.",
     at: "2026-09-18T09:40:00.000Z",
   },
   {
@@ -145,7 +145,7 @@ export const starterMessages: CommunityMessage[] = [
   {
     id: "m7",
     personId: "layla",
-    body: "Daniel — both, if you open more on the project. I still treat every yield as a picture, not a plan.",
+    body: "Daniel, both, if you open more on the project. I still treat every yield as a picture, not a plan.",
     at: "2026-09-18T14:11:00.000Z",
   },
   {

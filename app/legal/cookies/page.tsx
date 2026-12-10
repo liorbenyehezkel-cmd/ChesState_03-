@@ -14,7 +14,7 @@ export default function CookiesPage() {
       <h2 className="font-serif text-[24px] text-navy">Strictly necessary</h2>
       <ul className="list-disc space-y-2 ps-5">
         <li>Language preference.</li>
-        <li>Investor or entrepreneur desk role.</li>
+        <li>Investor or developer desk role.</li>
         <li>Authentication and security session (when you sign in).</li>
         <li>Waitlist cookie so you can reopen the preview after registering interest.</li>
         <li>Cookie-consent record itself.</li>

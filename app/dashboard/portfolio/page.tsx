@@ -17,8 +17,14 @@ import {
   investmentStatusLabel,
   money,
 } from "@/lib/dashboard/types";
+import { useT } from "@/lib/i18n/dash/useT";
+import { useI18n } from "@/lib/i18n/provider";
+import { intlLocale } from "@/lib/i18n/dash";
+import { localizeProject } from "@/lib/dashboard/projectCopy";
 
 export default function PortfolioPage() {
+  const t = useT();
+  const { locale } = useI18n();
   const { state } = useDashboard();
   const [openSlug, setOpenSlug] = useState(state.investments[0]?.projectSlug ?? "");
 
@@ -28,14 +34,15 @@ export default function PortfolioPage() {
     }
   }, [openSlug, state.investments]);
 
-  const project = openSlug ? projectBySlug(openSlug) : null;
+  const found = openSlug ? projectBySlug(openSlug) : null;
+  const project = found ? localizeProject(found, locale) : null;
   // Only confirmed investments carry value; pending requests stay in Activity.
   const confirmed = useMemo(
     () => state.investments.filter((item) => item.status === "confirmed"),
     [state.investments],
   );
   const metrics = useMemo(() => portfolioMetrics(confirmed), [confirmed]);
-  const chart = useMemo(() => performanceSeries(confirmed), [confirmed]);
+  const chart = useMemo(() => performanceSeries(confirmed, intlLocale(locale)), [confirmed, locale]);
   const holdings = useMemo(() => allocationRows(confirmed), [confirmed]);
   const ledger = useMemo(
     () => ledgerRows(state.investments, state.activity).slice(0, 10),
@@ -45,32 +52,31 @@ export default function PortfolioPage() {
 
   return (
     <div className="space-y-8">
-      <PageHeader eyebrow="Investor desk" title="My Portfolio">
-        A private view of requests you have registered. Figures are illustrated
-        estimates, not a forecast or a guarantee.
+      <PageHeader title={t("My Portfolio")}>
+        {t("A private view of requests you have registered. Figures are illustrated estimates, not a forecast or a guarantee.")}
       </PageHeader>
 
       <section className="grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
         <Stat
-          label="Total portfolio value"
+          label={t("Total portfolio value")}
           value={money(metrics.portfolioValue)}
-          hint="Invested plus illustrated return"
+          hint={t("Invested plus illustrated return")}
           featured
         />
-        <Stat label="Total invested" value={money(metrics.totalInvested)} />
+        <Stat label={t("Total invested")} value={money(metrics.totalInvested)} />
         <Stat
-          label="Unrealized / estimated return"
+          label={t("Unrealized / estimated return")}
           value={money(metrics.illustratedReturn)}
-          hint="Illustrated, not guaranteed"
+          hint={t("Illustrated, not guaranteed")}
         />
-        <Stat label="Properties" value={String(metrics.propertyCount)} />
+        <Stat label={t("Properties")} value={String(metrics.propertyCount)} />
         <Stat
-          label="Average return"
+          label={t("Average return")}
           value={`${metrics.averageReturn.toFixed(1)}%`}
-          hint="Weighted illustrated yield"
+          hint={t("Weighted illustrated yield")}
         />
         <Stat
-          label="Available"
+          label={t("Available")}
           value={money(state.profile.virtualBalanceUsd)}
         />
       </section>
@@ -79,22 +85,21 @@ export default function PortfolioPage() {
         <div className="flex flex-wrap items-end justify-between gap-3">
           <div>
             <h2 className="font-serif text-[22px] tracking-[-0.01em] text-cream">
-              Performance
+              {t("Performance")}
             </h2>
             <p className="mt-1 font-sans text-[13px] text-cream/50">
-              Illustrated portfolio value over the last six months.
+              {t("Illustrated portfolio value over the last six months.")}
             </p>
           </div>
         </div>
         <div className="relative mt-5">
-          <PortfolioArea data={chart} />
+          <PortfolioArea data={chart} valueLabel={t("Illustrated value")} />
           {confirmed.length === 0 ? (
             <div className="pointer-events-none absolute inset-0 flex items-end justify-start pb-8 pe-4 ps-12 sm:ps-14">
               <div className="pointer-events-auto max-w-[36ch] dash-card px-4 py-3">
-                <p className="font-serif text-[18px] text-cream">No holdings yet</p>
+                <p className="font-serif text-[18px] text-cream">{t("No holdings yet")}</p>
                 <p className="mt-1 font-sans text-[13px] leading-relaxed text-cream/60">
-                  Register a first request on Explore and this line will begin
-                  to move.
+                  {t("Register a first request on Explore and this line will begin to move.")}
                 </p>
               </div>
             </div>
@@ -104,15 +109,15 @@ export default function PortfolioPage() {
 
       <section className="dash-card p-5 sm:p-6">
         <h2 className="font-serif text-[22px] tracking-[-0.01em] text-cream">
-          Allocation
+          {t("Allocation")}
         </h2>
         <p className="mt-1 font-sans text-[13px] text-cream/50">
-          How registered capital is distributed across properties.
+          {t("How registered capital is distributed across properties.")}
         </p>
         {holdings.length === 0 ? (
           <EmptyBlock
-            title="Nothing allocated"
-            body="Once you register a request, each property will appear here as a quiet share of the book."
+            title={t("Nothing allocated")}
+            body={t("Once you register a request, each property will appear here as a quiet share of the book.")}
           />
         ) : (
           <ul className="mt-5 space-y-4">
@@ -140,22 +145,21 @@ export default function PortfolioPage() {
 
       {isEmpty ? (
         <section className="dash-card flex flex-col items-start px-5 py-7 sm:px-8 sm:py-8">
-          <p className="eyebrow text-gold/70">Get started</p>
+          <p className="eyebrow text-gold/70">{t("Get started")}</p>
           <h2 className="mt-3 font-serif text-[24px] tracking-[-0.01em] text-cream">
-            Your desk is ready
+            {t("Your desk is ready")}
           </h2>
           <p className="mt-3 max-w-[48ch] font-sans text-[15px] leading-relaxed text-cream/65">
-            Explore the sample book, register a request from $9.99, and this
-            page becomes a live picture of what you have asked to hold.
+            {t("Explore the sample book, register a request from $9.99, and this page becomes a live picture of what you have asked to hold.")}
           </p>
           <ButtonLink href="/dashboard/explore" variant="cream" className="mt-6">
-            Explore projects
+            {t("Explore projects")}
           </ButtonLink>
         </section>
       ) : (
         <section>
           <h2 className="font-serif text-[22px] tracking-[-0.01em] text-cream">
-            Updates
+            {t("Updates")}
           </h2>
           <div className="mt-4 flex flex-wrap gap-2">
             {state.investments.map((row) => (
@@ -192,16 +196,16 @@ export default function PortfolioPage() {
       <section>
         <div className="flex flex-wrap items-end justify-between gap-3">
           <h2 className="font-serif text-[22px] tracking-[-0.01em] text-cream">
-            Activity
+            {t("Activity")}
           </h2>
           <p className="font-sans text-[12px] text-cream/40">
-            Requests stay pending until the platform is authorised.
+            {t("Requests stay pending until the platform is authorised.")}
           </p>
         </div>
         {ledger.length === 0 ? (
           <EmptyBlock
-            title="No activity yet"
-            body="Investment dates, amounts, and status will land here after your first request."
+            title={t("No activity yet")}
+            body={t("Investment dates, amounts, and status will land here after your first request.")}
           />
         ) : (
           <>
@@ -210,13 +214,13 @@ export default function PortfolioPage() {
                 <li key={row.id} className="dash-card p-4">
                   <div className="flex items-start justify-between gap-3">
                     <div className="min-w-0">
-                      <p className="font-sans text-[15px] text-cream">{row.property}</p>
+                      <p className="font-sans text-[15px] text-cream">{t(row.property)}</p>
                       <p className="mt-1 font-sans text-[12px] text-cream/45">
-                        {formatShortDate(row.at)}
+                        {formatShortDate(row.at, intlLocale(locale))}
                       </p>
                     </div>
                     <span className="shrink-0 rounded-full border border-cream/15 px-2.5 py-0.5 font-sans text-[12px] text-cream/70">
-                      {investmentStatusLabel(row.status)}
+                      {t(investmentStatusLabel(row.status))}
                     </span>
                   </div>
                   <div className="mt-3 flex items-end justify-between gap-3">
@@ -225,7 +229,7 @@ export default function PortfolioPage() {
                     </p>
                     <p className="font-sans text-[12px] tabular-nums text-cream/50">
                       {row.illustratedReturn == null
-                        ? "—"
+                        ? "-"
                         : `${money(row.illustratedReturn)} · ${row.yieldPct}%`}
                     </p>
                   </div>
@@ -236,33 +240,33 @@ export default function PortfolioPage() {
               <table className="min-w-[640px] w-full text-start">
                 <thead>
                   <tr className="border-b border-cream/10 font-sans text-[11px] uppercase tracking-[0.12em] text-cream/40">
-                    <th className="px-4 py-3 font-medium sm:px-5">Date</th>
-                    <th className="px-4 py-3 font-medium sm:px-5">Property</th>
-                    <th className="px-4 py-3 font-medium sm:px-5">Amount</th>
-                    <th className="px-4 py-3 font-medium sm:px-5">Status</th>
-                    <th className="px-4 py-3 font-medium sm:px-5">Illustrated return</th>
+                    <th className="px-4 py-3 font-medium sm:px-5">{t("Date")}</th>
+                    <th className="px-4 py-3 font-medium sm:px-5">{t("Property")}</th>
+                    <th className="px-4 py-3 font-medium sm:px-5">{t("Amount")}</th>
+                    <th className="px-4 py-3 font-medium sm:px-5">{t("Status")}</th>
+                    <th className="px-4 py-3 font-medium sm:px-5">{t("Illustrated return")}</th>
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-cream/10">
                   {ledger.map((row) => (
                     <tr key={row.id}>
                       <td className="whitespace-nowrap px-4 py-4 font-sans text-[13px] text-cream/55 sm:px-5">
-                        {formatShortDate(row.at)}
+                        {formatShortDate(row.at, intlLocale(locale))}
                       </td>
                       <td className="px-4 py-4 font-sans text-[15px] text-cream sm:px-5">
-                        {row.property}
+                        {t(row.property)}
                       </td>
                       <td className="whitespace-nowrap px-4 py-4 font-sans text-[15px] tabular-nums text-cream sm:px-5">
                         {money(row.amountUsd)}
                       </td>
                       <td className="px-4 py-4 sm:px-5">
                         <span className="inline-flex rounded-full border border-cream/15 px-2.5 py-0.5 font-sans text-[12px] text-cream/70">
-                          {investmentStatusLabel(row.status)}
+                          {t(investmentStatusLabel(row.status))}
                         </span>
                       </td>
                       <td className="whitespace-nowrap px-4 py-4 font-sans text-[14px] tabular-nums text-cream/70 sm:px-5">
                         {row.illustratedReturn == null
-                          ? "—"
+                          ? "-"
                           : `${money(row.illustratedReturn)} · ${row.yieldPct}%`}
                       </td>
                     </tr>

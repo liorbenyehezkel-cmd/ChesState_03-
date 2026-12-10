@@ -248,3 +248,12 @@ html[data-a11y-motion="reduce"] *::after {
     transition-duration: 0.01ms !important;
   }
 }
+
+/* Platform side rail on the light developer desk. */
+.dashboard-shell[data-role="entrepreneur"] .dash-sidebar {
+  background: #efebe1 !important;
+}
+
+.dashboard-shell[data-role="entrepreneur"] .dash-sidebar [aria-current="page"] .text-gold {
+  color: #9a7a2e !important;
+}

@@ -158,6 +158,7 @@ function methodLabel(method: PaymentMethod) {
   if (method === "apple_pay") return "Apple Pay";
   if (method === "google_pay") return "Google Pay";
   if (method === "bank") return "Bank transfer";
+  if (method === "crypto") return "Crypto wallet";
   return "Card";
 }
 

@@ -14,14 +14,18 @@ const options = locales.map((option) => ({
  * Language selector for the public site only. It copies the look of the
  * Entrepreneurs page dropdowns (Property type, City, Neighbourhood): a soft
  * navy tinted pill that opens a white card list. The platform keeps its own
- * selector in LanguageSwitcher.tsx.
+ * selector in LanguageSwitcher.tsx. The platform header uses this same menu
+ * with tone="light".
  */
 export function PublicLanguageSwitcher({
   compact = false,
+  tone = "navy",
   className,
 }: {
   /** Shows EN/AR/ES/FR instead of full names, for tight mobile bars. */
   compact?: boolean;
+  /** "light" is the same menu drawn for the dark platform header. */
+  tone?: "navy" | "light";
   className?: string;
 }) {
   const { locale, setLocale, t, isSwitching } = useI18n();
@@ -37,7 +41,12 @@ export function PublicLanguageSwitcher({
       ariaLabel={`${t.language.label}: ${localeNames[locale]}`}
       align="end"
       className={className}
-      triggerClassName="flex min-h-[44px] cursor-pointer items-center gap-3 rounded-full border border-navy/[0.16] bg-navy/[0.04] px-4 font-sans text-[15px] text-navy transition duration-200 ease-out hover:border-navy/30 aria-expanded:border-navy/40 disabled:cursor-wait disabled:opacity-60"
+      triggerClassName={cn(
+        "flex min-h-[44px] cursor-pointer items-center gap-3 rounded-full border px-4 font-sans text-[15px] transition duration-200 ease-out disabled:cursor-wait disabled:opacity-60",
+        tone === "navy"
+          ? "border-navy/[0.16] bg-navy/[0.04] text-navy hover:border-navy/30 aria-expanded:border-navy/40"
+          : "border-cream/15 bg-cream/[0.04] text-cream hover:border-cream/30 aria-expanded:border-cream/40",
+      )}
       renderTrigger={(_, open) => (
         <>
           <span>{compact ? localeShortNames[locale] : localeNames[locale]}</span>

@@ -6,6 +6,7 @@ import { useDashboard } from "@/components/dashboard/DashboardProvider";
 import { PageHeader } from "@/components/dashboard/PageHeader";
 import { ButtonLink } from "@/components/ui/Button";
 import { money } from "@/lib/dashboard/types";
+import { useT } from "@/lib/i18n/dash/useT";
 
 const ranges = {
   daily: {
@@ -45,6 +46,7 @@ const ranges = {
 type RangeKey = keyof typeof ranges;
 
 export default function StudioOverviewPage() {
+  const t = useT();
   const { role } = useDashboard();
   const [range, setRange] = useState<RangeKey>("weekly");
   const active = ranges[range];
@@ -53,23 +55,22 @@ export default function StudioOverviewPage() {
 
   return (
     <div className="space-y-8">
-      <PageHeader eyebrow="Entrepreneur desk" title="Studio">
-        Your project desk. Nothing is live here until a project is accepted
-        and uploaded.
+      <PageHeader title={t("Studio")}>
+        {t("Your project desk. Nothing is live here until a project is accepted and uploaded.")}
       </PageHeader>
 
       <section className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
-        <Stat label="Raised" value={money(raisedUsd)} featured />
-        <Stat label="Investors" value="0" />
-        <Stat label="Project status" value="Not listed" />
-        <Stat label="Open requests" value="0" />
+        <Stat label={t("Raised")} value={money(raisedUsd)} featured />
+        <Stat label={t("Investors")} value="0" />
+        <Stat label={t("Project status")} value={t("Not listed")} />
+        <Stat label={t("Open requests")} value="0" />
       </section>
 
       <section className="dash-card p-5 sm:p-6">
         <h2 className="font-serif text-[22px] tracking-[-0.01em] text-cream">
-          My first project
+          {t("My first project")}
         </h2>
-        <p className="mt-1 font-sans text-[14px] text-cream/50">Let&apos;s get started.</p>
+        <p className="mt-1 font-sans text-[14px] text-cream/50">{t("Let's get started.")}</p>
         <div className="mt-5 h-1.5 overflow-hidden rounded-full bg-cream/10">
           <div className="h-full w-0 rounded-full bg-cream" />
         </div>
@@ -78,33 +79,33 @@ export default function StudioOverviewPage() {
           <div className="mt-8">
             <div className="relative">
               <RaisedArea
-                data={[...active.data]}
+                data={active.data.map((point) => ({ ...point, label: t(point.label) }))}
                 color={role === "entrepreneur" ? "#0B1D33" : "#F8F6F0"}
+                valueLabel={t("Invested")}
               />
               <div className="pointer-events-none absolute inset-0 flex items-end justify-start pb-8 pe-4 ps-12 sm:ps-14">
                 <div className="pointer-events-auto max-w-[38ch] dash-card px-4 py-3">
-                  <p className="font-serif text-[18px] text-cream">No project on the desk</p>
+                  <p className="font-serif text-[18px] text-cream">{t("No project on the desk")}</p>
                   <p className="mt-1 font-sans text-[13px] leading-relaxed text-cream/60">
-                    Raised stays at $0 until a file is uploaded. The chart is
-                    ready for the first request.
+                    {t("Raised stays at $0 until a file is uploaded. The chart is ready for the first request.")}
                   </p>
                 </div>
               </div>
             </div>
             <ButtonLink href="/entrepreneurs" variant="cream" className="mt-6">
-              Upload your first project
+              {t("Upload your first project")}
             </ButtonLink>
           </div>
         ) : (
           <>
             <div className="mt-8 flex flex-wrap items-end justify-between gap-3">
               <div>
-                <h3 className="font-serif text-[20px] text-cream">Money invested</h3>
+                <h3 className="font-serif text-[20px] text-cream">{t("Money invested")}</h3>
                 <p className="mt-1 font-sans text-[13px] text-cream/65">
-                  {active.hint} on the horizontal axis. Raised so far: {money(raisedUsd)}.
+                  {t("{axis} on the horizontal axis. Raised so far: {amount}.", { axis: t(active.hint), amount: money(raisedUsd) })}
                 </p>
               </div>
-              <div className="flex flex-wrap gap-2" role="group" aria-label="Chart range">
+              <div className="flex flex-wrap gap-2" role="group" aria-label={t("Chart range")}>
                 {(Object.keys(ranges) as RangeKey[]).map((key) => (
                   <button
                     key={key}
@@ -116,7 +117,7 @@ export default function StudioOverviewPage() {
                         : "border border-cream/20 text-cream/70 hover:border-cream/35 hover:text-cream"
                     }`}
                   >
-                    {ranges[key].label}
+                    {t(ranges[key].label)}
                   </button>
                 ))}
               </div>

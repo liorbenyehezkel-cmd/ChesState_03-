@@ -8,7 +8,7 @@ export type CampaignStatus = "draft" | "live" | "funded" | "failed" | "refunding
 
 export type InvestmentStatus = "pending" | "locked" | "confirmed" | "refunded";
 
-export type PaymentMethod = "card" | "apple_pay" | "google_pay" | "bank";
+export type PaymentMethod = "card" | "apple_pay" | "google_pay" | "bank" | "crypto";
 
 export type Profile = {
   id: string;
@@ -39,6 +39,26 @@ export type Project = {
   investorCount: number;
   updates: ProjectUpdate[];
   yieldSeries: Array<{ year: string; estimate: number }>;
+  /** Extra photos after the cover image, shown in the project gallery. */
+  gallery: string[];
+  developer: Developer;
+};
+
+/** The company behind a listing, shown under "About the Developer". */
+export type Developer = {
+  name: string;
+  initials: string;
+  from: string;
+  to: string;
+  /** Portrait or logo. Falls back to an initials mark when empty. */
+  photo?: string;
+  founded: number;
+  headquarters: string;
+  projectsDelivered: number;
+  unitsDelivered: number;
+  focus: string;
+  bio: string;
+  vision: string;
 };
 
 export type ProjectUpdate = {
@@ -84,7 +104,7 @@ export function daysLeft(endDate: string) {
   return Math.max(0, Math.ceil(ms / 86_400_000));
 }
 
-export function money(value: number, locale = "en") {
+export function money(value: number, locale = "en-US") {
   return new Intl.NumberFormat(locale, {
     style: "currency",
     currency: "USD",
@@ -92,10 +112,10 @@ export function money(value: number, locale = "en") {
   }).format(value);
 }
 
-export function formatShortDate(value: string) {
+export function formatShortDate(value: string, locale = "en-GB") {
   const date = new Date(value);
   if (Number.isNaN(date.getTime())) return value;
-  return new Intl.DateTimeFormat("en-GB", {
+  return new Intl.DateTimeFormat(locale, {
     day: "numeric",
     month: "short",
     year: "numeric",

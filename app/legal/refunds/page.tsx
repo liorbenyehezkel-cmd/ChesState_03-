@@ -30,9 +30,9 @@ export default function RefundsPage() {
         hold rather than spending it. That intention is not yet a licensed
         product rule.
       </p>
-      <h2 className="font-serif text-[24px] text-navy">Entrepreneur applications</h2>
+      <h2 className="font-serif text-[24px] text-navy">Developer applications</h2>
       <p>
-        Creating an entrepreneur account does not require a fee. There is
+        Creating a developer account does not require a fee. There is
         nothing to refund for a signup.
       </p>
     </LegalLayout>

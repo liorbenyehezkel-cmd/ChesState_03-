@@ -1,5 +1,6 @@
 "use client";
 
+import { useT } from "@/lib/i18n/dash/useT";
 import { useEffect, useState } from "react";
 import { AvatarMark } from "@/components/dashboard/AvatarMark";
 import { useDashboard } from "@/components/dashboard/DashboardProvider";
@@ -17,11 +18,11 @@ import { countryByIso, flagSrc } from "@/lib/phone";
 import { SITE_URL } from "@/lib/site";
 import { KycPanel } from "@/components/dashboard/KycPanel";
 
-const SHARE_TEXT =
-  "Join me on ChesState — fractional access to vetted property projects in the UAE.";
 
 export function AccountPanel() {
+  const t = useT();
   const { role, state } = useDashboard();
+  const SHARE_TEXT = t("Join me on ChesState: fractional access to vetted property projects in the UAE.");
   const [profile, setProfile] = useState<AccountProfile>(defaultAccount);
   const [contact, setContact] = useState<SavedContact | null>(null);
   const [ready, setReady] = useState(false);
@@ -75,7 +76,7 @@ export function AccountPanel() {
       setCopied(true);
       window.setTimeout(() => setCopied(false), 2200);
     } catch {
-      window.location.href = `mailto:?subject=${encodeURIComponent("Join me on ChesState")}&body=${encodeURIComponent(`${SHARE_TEXT} ${SITE_URL}`)}`;
+      window.location.href = `mailto:?subject=${encodeURIComponent(t("Join me on ChesState"))}&body=${encodeURIComponent(`${SHARE_TEXT} ${SITE_URL}`)}`;
     }
   }
 
@@ -83,29 +84,29 @@ export function AccountPanel() {
     <div className="space-y-8">
       <header>
         <p className="eyebrow text-gold/70">
-          {role === "entrepreneur" ? "Entrepreneur desk" : "Investor desk"}
+          {role === "entrepreneur" ? t("Developer desk") : t("Investor desk")}
         </p>
         <h1 className="mt-3 font-serif text-[32px] tracking-[-0.01em] text-cream sm:text-[38px]">
-          Account
+          {t("Account")}
         </h1>
       </header>
 
       <section className="space-y-4 rounded-2xl border border-cream/10 p-5 sm:p-6">
-        <h2 className="font-serif text-[22px] text-cream">Profile</h2>
+        <h2 className="font-serif text-[22px] text-cream">{t("Profile")}</h2>
         <label className="block font-sans text-sm text-cream/70">
-          Username
+          {t("Username")}
           <input
             value={ready ? profile.name : ""}
             onChange={(event) => update({ ...profile, name: event.target.value })}
-            placeholder="Choose a username"
+            placeholder={t("Choose a username")}
             className="mt-2 min-h-[44px] w-full rounded-full border border-cream/20 bg-cream/[0.04] px-4 text-cream placeholder:text-cream/35"
           />
         </label>
         <p className="font-sans text-[13px] leading-relaxed text-cream/45">
-          This is how other members will see you in Community and across the platform.
+          {t("This is how other members will see you in Community and across the platform.")}
         </p>
         <div>
-          <p className="font-sans text-sm text-cream/70">Who can open this profile</p>
+          <p className="font-sans text-sm text-cream/70">{t("Who can open this profile")}</p>
           <div className="mt-2 flex gap-2">
             {(["public", "private"] as const).map((value) => (
               <button
@@ -118,7 +119,7 @@ export function AccountPanel() {
                     : "border border-cream/20 text-cream"
                 }`}
               >
-                {value}
+                {value === "public" ? t("Public") : t("Private")}
               </button>
             ))}
           </div>
@@ -127,7 +128,7 @@ export function AccountPanel() {
 
       <section className="flex flex-wrap items-center gap-5 rounded-2xl border border-cream/10 p-5">
         <div>
-          <p className="eyebrow text-cream/45">You</p>
+          <p className="eyebrow text-cream/45">{t("You")}</p>
           <div className="mt-3 flex flex-wrap items-center gap-5">
             {showingFlag && flag ? (
               <img
@@ -152,7 +153,7 @@ export function AccountPanel() {
               <p className="mt-1 font-sans text-[13px] text-cream/45">
                 {country
                   ? country.name
-                  : "Country flag appears after you add a mobile number"}
+                  : t("Country flag appears after you add a mobile number")}
               </p>
             </div>
           </div>
@@ -160,11 +161,11 @@ export function AccountPanel() {
       </section>
 
       <section className="space-y-4 rounded-2xl border border-cream/10 p-5 sm:p-6">
-        <h2 className="font-serif text-[22px] text-cream">Picture</h2>
+        <h2 className="font-serif text-[22px] text-cream">{t("Picture")}</h2>
         <p className="font-sans text-[14px] leading-relaxed text-cream/55">
           {country
-            ? `The default is the ${country.name} flag, from the country code on your mobile number.`
-            : "Add a mobile number when you register and your country flag becomes the default picture."}
+            ? t("The default is the {country} flag, from the country code on your mobile number.", { country: country.name })
+            : t("Add a mobile number when you register and your country flag becomes the default picture.")}
         </p>
         {flag && (
           <button
@@ -176,11 +177,11 @@ export function AccountPanel() {
             }`}
           >
             <img src={flag} alt="" className="h-10 w-10 rounded-full object-cover" />
-            <span className="font-sans text-[14px] text-cream">{country?.name} flag</span>
+            <span className="font-sans text-[14px] text-cream">{t("{country} flag", { country: country?.name ?? "" })}</span>
           </button>
         )}
         <label className="inline-flex min-h-[44px] cursor-pointer items-center rounded-full border border-cream/20 px-5 font-sans text-[14px] text-cream">
-          Upload from your gallery
+          {t("Upload from your gallery")}
           <input
             type="file"
             accept="image/*"
@@ -197,7 +198,7 @@ export function AccountPanel() {
             onClick={() => update({ ...profile, photo: null, avatarId: "flag" })}
             className="ms-3 font-sans text-[13px] text-cream/50 underline underline-offset-4"
           >
-            Use country flag
+            {t("Use country flag")}
           </button>
         )}
         <div className="flex flex-wrap gap-3">
@@ -207,7 +208,7 @@ export function AccountPanel() {
               <button
                 key={item.id}
                 type="button"
-                aria-label={item.label}
+                aria-label={t(item.label)}
                 aria-pressed={selected}
                 onClick={() => update({ ...profile, avatarId: item.id, photo: null })}
                 className={`rounded-full p-1 ${selected ? "ring-2 ring-cream" : ""}`}
@@ -221,8 +222,8 @@ export function AccountPanel() {
 
       <section className="rounded-2xl border border-cream/10 p-5 sm:p-6">
         <div className="flex items-end justify-between gap-4">
-          <h2 className="font-serif text-[22px] text-cream">Level 0</h2>
-          <p className="font-sans text-[13px] text-cream/45">0–100</p>
+          <h2 className="font-serif text-[22px] text-cream">{t("Level {n}", { n: 0 })}</h2>
+          <p className="font-sans text-[13px] text-cream/45" dir="ltr">0-100</p>
         </div>
         <div
           className="mt-4 h-2 overflow-hidden rounded-full bg-cream/10"
@@ -230,33 +231,34 @@ export function AccountPanel() {
           aria-valuemin={0}
           aria-valuemax={100}
           aria-valuenow={0}
-          aria-label="Investor level"
+          aria-label={t("Investor level")}
         >
           <div className="h-full w-0 rounded-full bg-cream" />
         </div>
         <p className="mt-3 font-sans text-[15px] leading-relaxed text-cream/70">
-          Let&apos;s start investing to level up your account.
+          {t("Let's start investing to level up your account.")}
         </p>
       </section>
 
       <KycPanel />
 
       <section className="space-y-4 rounded-2xl border border-cream/10 p-5 sm:p-6">
-        <h2 className="font-serif text-[22px] text-cream">Share ChesState</h2>
+        <h2 className="font-serif text-[22px] text-cream">{t("Share ChesState")}</h2>
         <p className="font-sans text-[14px] leading-relaxed text-cream/55">
-          Send the site link — {SITE_URL.replace("https://", "")} — to someone on
-          your phone or by email.
+          {t("Send the site link ({site}) to someone on your phone or by email.", {
+            site: SITE_URL.replace("https://", ""),
+          })}
         </p>
         <button
           type="button"
           onClick={() => void shareSite()}
           className="inline-flex min-h-[44px] items-center justify-center rounded-full bg-cream px-6 font-sans text-[14px] font-medium text-navy transition hover:bg-white"
         >
-          Send site link
+          {t("Send site link")}
         </button>
         {copied ? (
           <p role="status" className="font-sans text-[13px] text-cream/70">
-            Link copied: {SITE_URL}
+            {t("Link copied: {url}", { url: SITE_URL })}
           </p>
         ) : null}
       </section>

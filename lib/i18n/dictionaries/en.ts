@@ -4,7 +4,7 @@ export const en: Dictionary = {
   nav: {
     howItWorks: "How it works",
     faq: "FAQ",
-    forEntrepreneurs: "For Entrepreneurs",
+    forEntrepreneurs: "For Developers",
     registerInterest: "Register interest",
     home: "ChesState home",
     mainLabel: "Main",
@@ -136,10 +136,10 @@ Every project will publish its fees in full before you commit anything, so you c
     justVisiting: "Just Visiting",
   },
   entrepreneurs: {
-    metaTitle: "For Entrepreneurs",
+    metaTitle: "For Developers",
     metaDescription:
-      "Bring a property project to ChesState. Tell us the asset type, the raise you need, and where it is, then create your entrepreneur account.",
-    eyebrow: "For Entrepreneurs",
+      "Bring a property project to ChesState. Tell us the asset type, the raise you need, and where it is, then create your developer account.",
+    eyebrow: "For Developers",
     title: "Bring your project to ChesState.",
     intro:
       "Tell us what you're building and how much you need to raise. Every question below is optional. Answer what you can now and fill in the rest later from your dashboard.",
@@ -173,7 +173,7 @@ Every project will publish its fees in full before you commit anything, so you c
     otherOption: "Other",
     accountSectionTitle: "Your account",
     accountHelp:
-      "This creates your entrepreneur account, which is kept entirely separate from the investor waiting list.",
+      "This creates your developer account, which is kept entirely separate from the investor waiting list.",
     emailLabel: "Email address",
     emailPlaceholder: "you@company.com",
     passwordLabel: "Password",
@@ -199,7 +199,7 @@ Every project will publish its fees in full before you commit anything, so you c
       "I agree to the Terms of use and Privacy policy, and I consent to ChesState processing this application.",
   },
   auth: {
-    loginTitle: "Entrepreneur sign in",
+    loginTitle: "Developer sign in",
     loginIntro: "Sign in to review or update your project details.",
     emailLabel: "Email address",
     passwordLabel: "Password",
@@ -317,7 +317,7 @@ Every project will publish its fees in full before you commit anything, so you c
       subtitle: "Your account and preferences.",
       emailLabel: "Email address",
       emailHelp:
-        "This is your entrepreneur account, separate from the investor list.",
+        "This is your developer account, separate from the investor list.",
       languageLabel: "Language",
       languageHelp: "Applies across the site and the platform.",
       passwordTitle: "Password",

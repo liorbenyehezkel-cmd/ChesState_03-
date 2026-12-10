@@ -44,9 +44,9 @@ export function PayoutRequest() {
   return (
     <div className="space-y-10">
       <header className="max-w-[40rem]">
-        <p className="eyebrow text-gold/70">Entrepreneur desk</p>
+        <p className="eyebrow text-gold/70">Developer desk</p>
         <h1 className="mt-3 font-serif text-[32px] leading-tight tracking-[-0.01em] text-cream sm:text-[40px]">
-          Real estate entrepreneur? Submit a request to upload a project
+          Real estate developer? Submit a request to upload a project
         </h1>
       </header>
 

@@ -40,7 +40,7 @@ export function portfolioMetrics(investments: Investment[]) {
   };
 }
 
-export function performanceSeries(investments: Investment[]) {
+export function performanceSeries(investments: Investment[], locale = "en") {
   const now = new Date();
   const points: Array<{ month: string; value: number }> = [];
 
@@ -56,7 +56,7 @@ export function performanceSeries(investments: Investment[]) {
       }, 0);
 
     points.push({
-      month: start.toLocaleString("en", { month: "short" }),
+      month: start.toLocaleString(locale, { month: "short" }),
       value: Math.round(value * 100) / 100,
     });
   }

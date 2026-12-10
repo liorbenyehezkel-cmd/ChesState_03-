@@ -9,7 +9,7 @@ export default function TermsPage() {
       <p>
         These terms govern use of {company.website} and the ChesState platform
         preview, including waitlist signup, the investor desk, and the
-        entrepreneur studio. By using the site you agree to this document and
+        developer studio. By using the site you agree to this document and
         the privacy, cookie, and refund policies.
       </p>
       <h2 className="font-serif text-[24px] text-navy">Who we are</h2>
@@ -28,7 +28,7 @@ export default function TermsPage() {
       <h2 className="font-serif text-[24px] text-navy">Accounts and waitlist</h2>
       <p>
         You must give accurate contact details. We may refuse, suspend, or
-        delete a waitlist entry or entrepreneur application. You are
+        delete a waitlist entry or developer application. You are
         responsible for keeping login details confidential.
       </p>
       <h2 className="font-serif text-[24px] text-navy">No advice</h2>

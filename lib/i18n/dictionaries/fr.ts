@@ -4,7 +4,7 @@ export const fr: Dictionary = {
   nav: {
     howItWorks: "Comment ça marche",
     faq: "FAQ",
-    forEntrepreneurs: "Pour les porteurs de projet",
+    forEntrepreneurs: "Pour les promoteurs",
     registerInterest: "Manifester son intérêt",
     home: "Accueil ChesState",
     mainLabel: "Principal",
@@ -137,10 +137,10 @@ Chaque projet publiera l'intégralité de ses frais avant que vous ne vous engag
     justVisiting: "Je ne fais que passer",
   },
   entrepreneurs: {
-    metaTitle: "Pour les porteurs de projet",
+    metaTitle: "Pour les promoteurs",
     metaDescription:
-      "Présentez votre projet immobilier à ChesState. Indiquez le type d'actif, le montant à lever et sa localisation, puis créez votre compte porteur de projet.",
-    eyebrow: "Pour les porteurs de projet",
+      "Présentez votre projet immobilier à ChesState. Indiquez le type d'actif, le montant à lever et sa localisation, puis créez votre compte promoteur.",
+    eyebrow: "Pour les promoteurs",
     title: "Présentez votre projet à ChesState.",
     intro:
       "Présentez ce que vous construisez et le montant dont vous avez besoin. Toutes les questions suivantes sont facultatives : répondez à ce que vous pouvez dès maintenant et complétez le reste plus tard depuis votre tableau de bord.",
@@ -174,7 +174,7 @@ Chaque projet publiera l'intégralité de ses frais avant que vous ne vous engag
     otherOption: "Autre",
     accountSectionTitle: "Votre compte",
     accountHelp:
-      "Cela crée votre compte porteur de projet, entièrement distinct de la liste d'attente des investisseurs.",
+      "Cela crée votre compte promoteur, entièrement distinct de la liste d'attente des investisseurs.",
     emailLabel: "Adresse email",
     emailPlaceholder: "vous@entreprise.com",
     passwordLabel: "Mot de passe",
@@ -201,7 +201,7 @@ Chaque projet publiera l'intégralité de ses frais avant que vous ne vous engag
       "J'accepte les conditions d'utilisation et la politique de confidentialité, et je consens à ce que ChesState traite cette demande.",
   },
   auth: {
-    loginTitle: "Connexion porteur de projet",
+    loginTitle: "Connexion promoteur",
     loginIntro:
       "Connectez-vous pour consulter ou modifier les détails de votre projet.",
     emailLabel: "Adresse e-mail",
@@ -323,7 +323,7 @@ Chaque projet publiera l'intégralité de ses frais avant que vous ne vous engag
       subtitle: "Votre compte et vos préférences.",
       emailLabel: "Adresse e-mail",
       emailHelp:
-        "Il s'agit de votre compte porteur de projet, distinct de la liste des investisseurs.",
+        "Il s'agit de votre compte promoteur, distinct de la liste des investisseurs.",
       languageLabel: "Langue",
       languageHelp: "S'applique à l'ensemble du site et de la plateforme.",
       passwordTitle: "Mot de passe",
