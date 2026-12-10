@@ -5,14 +5,14 @@ export function PageHeader({
   title,
   children,
 }: {
-  eyebrow: string;
+  eyebrow?: string;
   title: string;
   children?: ReactNode;
 }) {
   return (
     <header>
-      <p className="eyebrow text-gold/70">{eyebrow}</p>
-      <h1 className="mt-3 font-serif text-[32px] tracking-[-0.01em] text-cream sm:text-[38px]">
+      {eyebrow ? <p className="eyebrow mb-3 text-gold/70">{eyebrow}</p> : null}
+      <h1 className="font-serif text-[32px] tracking-[-0.01em] text-cream sm:text-[38px]">
         {title}
       </h1>
       {children ? (

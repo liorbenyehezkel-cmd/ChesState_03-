@@ -15,12 +15,16 @@ import {
   starterMessages,
   type CommunityMessage,
 } from "@/lib/dashboard/community";
+import { useT } from "@/lib/i18n/dash/useT";
+import { useI18n } from "@/lib/i18n/provider";
+import { intlLocale } from "@/lib/i18n/dash";
 
 const KEY = "chesstate_community_v3";
 
 type StoredMessage = CommunityMessage & { mine?: boolean; body: string };
 
 export function CommunityChat() {
+  const t = useT();
   const [messages, setMessages] = useState<StoredMessage[]>(starterMessages);
   const [draft, setDraft] = useState("");
   const [account, setAccount] = useState<AccountProfile>(defaultAccount);
@@ -51,17 +55,15 @@ export function CommunityChat() {
   return (
     <div className="space-y-6">
       <header>
-        <p className="eyebrow text-gold/70">Investor desk</p>
-        <h1 className="mt-3 font-serif text-[32px] tracking-[-0.01em] text-cream sm:text-[38px]">
-          Community
+        <h1 className="font-serif text-[32px] tracking-[-0.01em] text-cream sm:text-[38px]">
+          {t("Community")}
         </h1>
         <p className="mt-3 max-w-[56ch] font-sans text-[15px] text-cream/55">
-          A sample room for the pilot. The names, messages, and holdings below
-          are illustrative — not real investors or reviews.
+          {t("A sample room for the pilot. The names, messages, and holdings below are illustrative, not real investors or reviews.")}
         </p>
       </header>
 
-      <ol className="space-y-4" aria-label="Messages">
+      <ol className="space-y-4" aria-label={t("Messages")}>
         {messages.map((message) => {
           if (message.mine || message.personId === "you") {
             return (
@@ -97,7 +99,7 @@ export function CommunityChat() {
               {message.image && (
                 <img
                   src={message.image}
-                  alt="Sample community photograph"
+                  alt={t("Sample community photograph")}
                   className="mt-3 max-h-64 w-full rounded-xl object-cover"
                 />
               )}
@@ -108,7 +110,7 @@ export function CommunityChat() {
 
       <form onSubmit={send} className="relative">
         <label className="sr-only" htmlFor="community-draft">
-          Message
+          {t("Message")}
         </label>
         <span className="pointer-events-none absolute start-4 top-1/2 -translate-y-1/2 text-cream/70" aria-hidden>
           <LockIcon />
@@ -119,7 +121,7 @@ export function CommunityChat() {
           disabled
           readOnly
           onChange={(event) => setDraft(event.target.value)}
-          placeholder="Locked , Make your first purchase to unlock the chat"
+          placeholder={t("Locked. Make your first purchase to unlock the chat")}
           className="min-h-[52px] w-full rounded-full border border-cream/20 bg-cream/[0.04] ps-12 pe-4 text-[13px] text-cream opacity-70 placeholder:text-cream/55 sm:text-[15px]"
         />
       </form>
@@ -144,7 +146,8 @@ function MessageHead({
   photo?: string | null;
   href?: string;
 }) {
-  const stamp = new Date(at).toLocaleString(undefined, {
+  const { locale } = useI18n();
+  const stamp = new Date(at).toLocaleString(intlLocale(locale), {
     dateStyle: "medium",
     timeStyle: "short",
   });

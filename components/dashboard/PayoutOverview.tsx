@@ -3,6 +3,7 @@
 import { useDashboard } from "@/components/dashboard/DashboardProvider";
 import { money } from "@/lib/dashboard/types";
 import { catalog } from "@/lib/dashboard/projects";
+import { useT } from "@/lib/i18n/dash/useT";
 
 const steps = [
   {
@@ -13,7 +14,7 @@ const steps = [
   {
     n: "02",
     title: "USDC auto-released from escrow",
-    body: "The property's smart contract releases the full USDC balance held in escrow to ChesState's off-ramp bridge — no manual intervention required.",
+    body: "The property's smart contract releases the full USDC balance held in escrow to ChesState's off-ramp bridge, with no manual intervention required.",
   },
   {
     n: "03",
@@ -30,7 +31,7 @@ const steps = [
 const faqs = [
   {
     q: "How long does the transfer take?",
-    a: "From raise close to bank credit: typically 2–6 hours on a business day. Cross-border SWIFT wires may take up to one additional business day.",
+    a: "From raise close to bank credit: typically 2 to 6 hours on a business day. Cross-border SWIFT wires may take up to one additional business day.",
   },
   {
     q: "Which currencies are supported?",
@@ -42,12 +43,13 @@ const faqs = [
   },
   {
     q: "What if the raise target is not met?",
-    a: "If the project misses its target by the deadline, the smart contract automatically refunds every investor's USDC to their embedded wallet — no action needed from you.",
+    a: "If the project misses its target by the deadline, the smart contract automatically refunds every investor's USDC to their embedded wallet. No action is needed from you.",
   },
 ];
 
 export function PayoutOverview() {
-  const { state } = useDashboard();
+  const t = useT();
+  useDashboard();
   const campaign = catalog.find((p) => p.slug === "aljada-garden-walk");
   const raised = campaign?.currentAmount ?? 0;
   const target = campaign?.targetAmount ?? 0;
@@ -56,33 +58,30 @@ export function PayoutOverview() {
   return (
     <div className="space-y-10">
       <header className="max-w-[44rem]">
-        <p className="eyebrow text-gold/70">Entrepreneur desk</p>
-        <h1 className="mt-3 font-serif text-[32px] leading-tight tracking-[-0.01em] text-cream sm:text-[40px]">
-          Automated Off-Ramp Payout
+                <h1 className="font-serif text-[32px] leading-tight tracking-[-0.01em] text-cream sm:text-[40px]">
+          {t("Automated Off-Ramp Payout")}
         </h1>
         <p className="mt-4 font-sans text-[16px] leading-relaxed text-cream/60">
-          When your raise closes successfully, ChesState handles the full
-          conversion pipeline — from on-chain USDC escrow to a fiat wire
-          directly into your corporate bank account, automatically.
+          {t("When your raise closes successfully, ChesState handles the full conversion pipeline automatically, from on-chain USDC escrow to a fiat wire directly into your corporate bank account.")}
         </p>
       </header>
 
       {/* Live raise status */}
       {campaign && (
         <section className="dash-card p-5 sm:p-6">
-          <p className="eyebrow text-gold/70">Current raise</p>
+          <p className="eyebrow text-gold/70">{t("Current raise")}</p>
           <h2 className="mt-2 font-serif text-[24px] text-cream">{campaign.title}</h2>
           <div className="mt-4 grid gap-4 sm:grid-cols-3">
             <div>
-              <p className="font-sans text-[11px] uppercase tracking-[0.1em] text-cream/40">Raised</p>
+              <p className="font-sans text-[11px] uppercase tracking-[0.1em] text-cream/40">{t("Raised")}</p>
               <p className="mt-1 font-serif text-[26px] tabular-nums text-cream">{money(raised)}</p>
             </div>
             <div>
-              <p className="font-sans text-[11px] uppercase tracking-[0.1em] text-cream/40">Target</p>
+              <p className="font-sans text-[11px] uppercase tracking-[0.1em] text-cream/40">{t("Target")}</p>
               <p className="mt-1 font-serif text-[26px] tabular-nums text-cream">{money(target)}</p>
             </div>
             <div>
-              <p className="font-sans text-[11px] uppercase tracking-[0.1em] text-cream/40">Progress</p>
+              <p className="font-sans text-[11px] uppercase tracking-[0.1em] text-cream/40">{t("Progress")}</p>
               <p className="mt-1 font-serif text-[26px] tabular-nums text-cream">{pct}%</p>
             </div>
           </div>
@@ -96,8 +95,8 @@ export function PayoutOverview() {
             <span className="inline-block h-2 w-2 rounded-full bg-gold/70" />
             <p className="font-sans text-[13px] text-cream/55">
               {pct < 100
-                ? "Payout releases automatically when the raise reaches 100%."
-                : "Target reached — payout pipeline initiating."}
+                ? t("Payout releases automatically when the raise reaches 100%.")
+                : t("Target reached. The payout pipeline is starting.")}
             </p>
           </div>
         </section>
@@ -106,7 +105,7 @@ export function PayoutOverview() {
       {/* How it works */}
       <section>
         <h2 className="font-serif text-[22px] tracking-[-0.01em] text-cream">
-          How the payout works
+          {t("How the payout works")}
         </h2>
         <ol className="mt-5 space-y-4">
           {steps.map((step) => (
@@ -115,9 +114,9 @@ export function PayoutOverview() {
                 {step.n}
               </span>
               <div>
-                <p className="font-sans text-[15px] font-medium text-cream">{step.title}</p>
+                <p className="font-sans text-[15px] font-medium text-cream">{t(step.title)}</p>
                 <p className="mt-1.5 font-sans text-[13px] leading-relaxed text-cream/55">
-                  {step.body}
+                  {t(step.body)}
                 </p>
               </div>
             </li>
@@ -135,13 +134,10 @@ export function PayoutOverview() {
         </span>
         <div className="space-y-1">
           <p className="font-sans text-[13px] font-medium text-[#3EA88C]">
-            Fully automated · No manual steps required
+            {t("Fully automated · No manual steps required")}
           </p>
           <p className="font-sans text-[13px] leading-relaxed text-cream/65">
-            The entire pipeline — smart contract release, USDC→fiat conversion,
-            and bank wire — is triggered automatically by the raise outcome. You
-            do not need to log in, approve a transaction, or contact support.
-            ChesState&apos;s off-ramp bridge handles the full settlement on your behalf.
+            {t("The entire pipeline (smart contract release, USDC to fiat conversion, and bank wire) is triggered automatically by the raise outcome. You do not need to log in, approve a transaction, or contact support. ChesState's off-ramp bridge handles the full settlement on your behalf.")}
           </p>
         </div>
       </section>
@@ -149,14 +145,14 @@ export function PayoutOverview() {
       {/* FAQ */}
       <section>
         <h2 className="font-serif text-[22px] tracking-[-0.01em] text-cream">
-          Common questions
+          {t("Common questions")}
         </h2>
         <dl className="mt-5 space-y-4">
           {faqs.map((item) => (
             <div key={item.q} className="rounded-2xl border border-cream/10 p-5">
-              <dt className="font-sans text-[15px] font-medium text-cream">{item.q}</dt>
+              <dt className="font-sans text-[15px] font-medium text-cream">{t(item.q)}</dt>
               <dd className="mt-2 font-sans text-[13px] leading-relaxed text-cream/55">
-                {item.a}
+                {t(item.a)}
               </dd>
             </div>
           ))}
@@ -164,9 +160,7 @@ export function PayoutOverview() {
       </section>
 
       <p className="max-w-[62ch] font-sans text-[12px] italic leading-relaxed text-cream/35">
-        * Payout details, fees, and timelines are indicative for the pilot phase and
-        subject to change. Final terms will be confirmed in your entrepreneur agreement
-        upon regulatory approval.
+        {t("* Payout details, fees, and timelines are indicative for the pilot phase and subject to change. Final terms will be confirmed in your developer agreement upon regulatory approval.")}
       </p>
     </div>
   );

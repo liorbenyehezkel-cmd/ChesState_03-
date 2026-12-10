@@ -14,20 +14,20 @@ export default function PrivacyPage() {
       <h2 className="font-serif text-[24px] text-navy">What we collect</h2>
       <ul className="list-disc space-y-2 ps-5">
         <li>Waitlist: email, mobile number, country dial code, language.</li>
-        <li>Entrepreneur applications: email, optional project details, account credentials held by our auth provider.</li>
-        <li>Platform use: role (investor or entrepreneur), accessibility settings, registered investment requests stored on your device or, once licensed systems are live, in our ledger.</li>
+        <li>Developer applications: email, optional project details, account credentials held by our auth provider.</li>
+        <li>Platform use: role (investor or developer), accessibility settings, registered investment requests stored on your device or, once licensed systems are live, in our ledger.</li>
         <li>Technical: IP-derived country for access rules, security logs, cookie consent.</li>
       </ul>
       <h2 className="font-serif text-[24px] text-navy">Why we collect it</h2>
       <p>
-        To run the waitlist, answer entrepreneur applications, keep the preview
+        To run the waitlist, answer developer applications, keep the preview
         working, meet legal duties, and contact you when early access opens.
         Joining the list does not invest money.
       </p>
       <h2 className="font-serif text-[24px] text-navy">Lawful basis</h2>
       <p>
         We rely on your consent for the waitlist and marketing-style updates,
-        on contract steps for entrepreneur accounts, and on legitimate
+        on contract steps for developer accounts, and on legitimate
         interests for security and geofencing. You may withdraw consent by
         emailing {company.legalEmail}.
       </p>

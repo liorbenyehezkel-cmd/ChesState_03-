@@ -28,8 +28,10 @@ function axisMoney(value: number) {
 
 export function PortfolioArea({
   data,
+  valueLabel = "Illustrated value",
 }: {
   data: Array<{ month: string; value: number }>;
+  valueLabel?: string;
 }) {
   const peak = Math.max(10, ...data.map((point) => point.value));
   const top = Math.ceil(peak / 10) * 10;
@@ -56,7 +58,7 @@ export function PortfolioArea({
           />
           <Tooltip
             contentStyle={tooltipStyle}
-            formatter={(value) => [money(Number(value ?? 0)), "Illustrated value"]}
+            formatter={(value) => [money(Number(value ?? 0)), valueLabel]}
           />
           <Area
             type="monotone"
@@ -74,9 +76,11 @@ export function PortfolioArea({
 export function RaisedArea({
   data,
   color = "#F8F6F0",
+  valueLabel = "Invested",
 }: {
   data: Array<{ label: string; value: number }>;
   color?: string;
+  valueLabel?: string;
 }) {
   const peak = Math.max(10, ...data.map((point) => point.value));
   const top = Math.ceil(peak / 10) * 10;
@@ -111,7 +115,7 @@ export function RaisedArea({
             tickFormatter={(v) => `$${v}`}
             width={48}
           />
-          <Tooltip contentStyle={tooltipStyle} formatter={(value) => [`$${String(value)}`, "Invested"]} />
+          <Tooltip contentStyle={tooltipStyle} formatter={(value) => [`$${String(value)}`, valueLabel]} />
           <Area
             type="monotone"
             dataKey="value"

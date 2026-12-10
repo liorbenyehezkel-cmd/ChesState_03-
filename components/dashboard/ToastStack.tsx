@@ -9,6 +9,7 @@ import {
   useState,
   type ReactNode,
 } from "react";
+import { useT } from "@/lib/i18n/dash/useT";
 import { AnimatePresence, motion } from "framer-motion";
 import { useDashboard } from "@/components/dashboard/DashboardProvider";
 
@@ -36,7 +37,7 @@ export function useToast() {
 const NUDGE_MESSAGES = [
   "Wouldn't you rather invest $9.99 in real estate instead of buying a morning coffee?",
   "Your next latte costs the same as a fractional stake in a Dubai property.",
-  "Skip one takeaway this week — and own a piece of UAE real estate instead.",
+  "Skip one takeaway this week and own a piece of UAE real estate instead.",
   "The average Dubai apartment grew 17% last year. A coffee grew 0%.",
 ];
 
@@ -78,6 +79,7 @@ function variantIcon(variant: ToastVariant) {
 }
 
 function ToastItem({ toast, onDismiss }: { toast: Toast; onDismiss: () => void }) {
+  const tr = useT();
   useEffect(() => {
     const t = setTimeout(onDismiss, toast.durationMs ?? 7000);
     return () => clearTimeout(t);
@@ -98,12 +100,12 @@ function ToastItem({ toast, onDismiss }: { toast: Toast; onDismiss: () => void }
         <span className="mt-0.5 shrink-0">{variantIcon(toast.variant)}</span>
       )}
       <p className="flex-1 font-sans text-[13px] leading-relaxed text-cream/85">
-        {toast.message}
+        {tr(toast.message)}
       </p>
       <button
         type="button"
         onClick={onDismiss}
-        aria-label="Dismiss"
+        aria-label={tr("Dismiss")}
         className="mt-0.5 shrink-0 text-cream/35 transition hover:text-cream/70"
       >
         <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
@@ -115,6 +117,7 @@ function ToastItem({ toast, onDismiss }: { toast: Toast; onDismiss: () => void }
 }
 
 export function ToastStack({ children }: { children?: ReactNode }) {
+  const tr = useT();
   const [toasts, setToasts] = useState<Toast[]>([]);
   const { state } = useDashboard();
   const nudgeFired = useRef(false);
@@ -151,8 +154,8 @@ export function ToastStack({ children }: { children?: ReactNode }) {
     <ToastContext.Provider value={{ push }}>
       {children}
       <div
-        aria-label="Notifications"
-        className="pointer-events-none fixed bottom-6 right-4 z-[100] flex flex-col items-end gap-3 sm:right-6"
+        aria-label={tr("Notifications")}
+        className="pointer-events-none fixed bottom-24 end-4 z-[100] flex flex-col items-end gap-3 sm:end-6"
       >
         <AnimatePresence mode="sync">
           {toasts.map((toast) => (

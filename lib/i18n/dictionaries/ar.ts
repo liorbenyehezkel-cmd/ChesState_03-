@@ -4,7 +4,7 @@ export const ar: Dictionary = {
   nav: {
     howItWorks: "كيف تعمل",
     faq: "الأسئلة الشائعة",
-    forEntrepreneurs: "لأصحاب المشاريع",
+    forEntrepreneurs: "للمطوّرين",
     registerInterest: "سجّل اهتمامك",
     home: "الصفحة الرئيسية لـ ChesState",
     mainLabel: "القائمة الرئيسية",
@@ -135,10 +135,10 @@ export const ar: Dictionary = {
     justVisiting: "أتصفّح فقط",
   },
   entrepreneurs: {
-    metaTitle: "لأصحاب المشاريع",
+    metaTitle: "للمطوّرين",
     metaDescription:
-      "اعرض مشروعك العقاري على ChesState. أخبرنا بنوع الأصل، وحجم التمويل المطلوب، وموقعه، ثم أنشئ حساب صاحب المشروع.",
-    eyebrow: "لأصحاب المشاريع",
+      "اعرض مشروعك العقاري على ChesState. أخبرنا بنوع الأصل، وحجم التمويل المطلوب، وموقعه، ثم أنشئ حساب المطوّر.",
+    eyebrow: "للمطوّرين",
     title: "اعرض مشروعك على ChesState.",
     intro:
       "أخبرنا بما تبنيه وبحجم التمويل الذي تحتاجه. جميع الأسئلة أدناه اختيارية. أجب عما تستطيع الآن وأكمل الباقي لاحقاً من لوحة التحكم.",
@@ -172,7 +172,7 @@ export const ar: Dictionary = {
     otherOption: "أخرى",
     accountSectionTitle: "حسابك",
     accountHelp:
-      "يؤدي هذا إلى إنشاء حساب صاحب مشروع، وهو منفصل تماماً عن قائمة انتظار المستثمرين.",
+      "يؤدي هذا إلى إنشاء حساب مطوّر، وهو منفصل تماماً عن قائمة انتظار المستثمرين.",
     emailLabel: "البريد الإلكتروني",
     emailPlaceholder: "you@company.com",
     passwordLabel: "كلمة المرور",
@@ -198,7 +198,7 @@ export const ar: Dictionary = {
       "أوافق على شروط الاستخدام وسياسة الخصوصية، وأوافق على معالجة ChesState لهذا الطلب.",
   },
   auth: {
-    loginTitle: "تسجيل دخول أصحاب المشاريع",
+    loginTitle: "تسجيل دخول المطوّرين",
     loginIntro: "سجّل الدخول لمراجعة تفاصيل مشروعك أو تحديثها.",
     emailLabel: "البريد الإلكتروني",
     passwordLabel: "كلمة المرور",
@@ -311,7 +311,7 @@ export const ar: Dictionary = {
       title: "الإعدادات",
       subtitle: "حسابك وتفضيلاتك.",
       emailLabel: "البريد الإلكتروني",
-      emailHelp: "هذا حساب صاحب المشروع، وهو منفصل عن قائمة المستثمرين.",
+      emailHelp: "هذا حساب المطوّر، وهو منفصل عن قائمة المستثمرين.",
       languageLabel: "اللغة",
       languageHelp: "تُطبَّق على الموقع والمنصة معاً.",
       passwordTitle: "كلمة المرور",

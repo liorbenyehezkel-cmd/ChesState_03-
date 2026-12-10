@@ -4,7 +4,7 @@ export const es: Dictionary = {
   nav: {
     howItWorks: "Cómo funciona",
     faq: "Preguntas frecuentes",
-    forEntrepreneurs: "Para emprendedores",
+    forEntrepreneurs: "Para promotores",
     registerInterest: "Registrar interés",
     home: "Inicio de ChesState",
     mainLabel: "Principal",
@@ -138,10 +138,10 @@ Cada proyecto publicará sus comisiones íntegras antes de que te comprometas a 
     justVisiting: "Solo estoy mirando",
   },
   entrepreneurs: {
-    metaTitle: "Para emprendedores",
+    metaTitle: "Para promotores",
     metaDescription:
-      "Presenta tu proyecto inmobiliario a ChesState. Cuéntanos el tipo de activo, la financiación que necesitas y dónde está, y crea tu cuenta de emprendedor.",
-    eyebrow: "Para emprendedores",
+      "Presenta tu proyecto inmobiliario a ChesState. Cuéntanos el tipo de activo, la financiación que necesitas y dónde está, y crea tu cuenta de promotor.",
+    eyebrow: "Para promotores",
     title: "Presenta tu proyecto a ChesState.",
     intro:
       "Cuéntanos qué estás construyendo y cuánta financiación necesitas. Todas las preguntas siguientes son opcionales: responde lo que puedas ahora y completa el resto más tarde desde tu panel.",
@@ -175,7 +175,7 @@ Cada proyecto publicará sus comisiones íntegras antes de que te comprometas a 
     otherOption: "Otro",
     accountSectionTitle: "Tu cuenta",
     accountHelp:
-      "Esto crea tu cuenta de emprendedor, que se mantiene totalmente separada de la lista de espera de inversores.",
+      "Esto crea tu cuenta de promotor, que se mantiene totalmente separada de la lista de espera de inversores.",
     emailLabel: "Correo electrónico",
     emailPlaceholder: "tu@empresa.com",
     passwordLabel: "Contraseña",
@@ -202,7 +202,7 @@ Cada proyecto publicará sus comisiones íntegras antes de que te comprometas a 
       "Acepto los Términos de uso y la Política de privacidad, y consiento que ChesState trate esta solicitud.",
   },
   auth: {
-    loginTitle: "Acceso para emprendedores",
+    loginTitle: "Acceso para promotores",
     loginIntro: "Inicia sesión para revisar o actualizar los datos de tu proyecto.",
     emailLabel: "Correo electrónico",
     passwordLabel: "Contraseña",
@@ -322,7 +322,7 @@ Cada proyecto publicará sus comisiones íntegras antes de que te comprometas a 
       subtitle: "Tu cuenta y tus preferencias.",
       emailLabel: "Correo electrónico",
       emailHelp:
-        "Esta es tu cuenta de emprendedor, separada de la lista de inversores.",
+        "Esta es tu cuenta de promotor, separada de la lista de inversores.",
       languageLabel: "Idioma",
       languageHelp: "Se aplica en todo el sitio y en la plataforma.",
       passwordTitle: "Contraseña",

@@ -10,10 +10,12 @@ import {
   type CommunityPerson,
 } from "@/lib/dashboard/community";
 import { money } from "@/lib/dashboard/types";
+import { useT } from "@/lib/i18n/dash/useT";
 
 const ranges = ["weekly", "monthly", "max"] as const;
 
 export function MemberProfile({ person }: { person: CommunityPerson }) {
+  const t = useT();
   const [range, setRange] = useState<(typeof ranges)[number]>("weekly");
   const total = memberTotal(person);
   const level = memberLevel(person);
@@ -21,12 +23,12 @@ export function MemberProfile({ person }: { person: CommunityPerson }) {
   return (
     <div className="space-y-8">
       <Link href="/dashboard/community" className="font-sans text-[14px] text-cream/50 hover:text-cream">
-        Community
+        {t("Community")}
       </Link>
       <header className="flex items-center gap-4">
         <img
           src={person.photo}
-          alt={`Portrait of sample member ${person.name}`}
+          alt={t("Portrait of sample member {name}", { name: person.name })}
           className="h-[72px] w-[72px] rounded-full object-cover"
         />
         <div>
@@ -37,21 +39,20 @@ export function MemberProfile({ person }: { person: CommunityPerson }) {
         </div>
       </header>
       <p className="rounded-2xl border border-gold/25 bg-gold/[0.06] px-4 py-3 font-sans text-[13px] leading-relaxed text-cream/70">
-        Sample member. Holdings and charts on this page are illustrative, not a
-        real portfolio or a review of ChesState.
+        {t("Sample member. Holdings and charts on this page are illustrative, not a real portfolio or a review of ChesState.")}
       </p>
       <p className="max-w-[48ch] font-sans text-[15px] leading-relaxed text-cream/65">{person.bio}</p>
 
       <section className="grid gap-4 sm:grid-cols-3">
-        <Stat label="Invested" value={money(total)} />
-        <Stat label="Assets" value={String(person.investments.length)} />
-        <Stat label="Level" value={String(level)} />
+        <Stat label={t("Invested")} value={money(total)} />
+        <Stat label={t("Assets")} value={String(person.investments.length)} />
+        <Stat label={t("Level")} value={String(level)} />
       </section>
 
       <section className="rounded-2xl border border-cream/10 p-5">
         <div className="flex flex-wrap items-end justify-between gap-3">
-          <h2 className="font-serif text-[22px] text-cream">Investments</h2>
-          <div className="flex flex-wrap gap-2" role="group" aria-label="Chart range">
+          <h2 className="font-serif text-[22px] text-cream">{t("Investments")}</h2>
+          <div className="flex flex-wrap gap-2" role="group" aria-label={t("Chart range")}>
             {ranges.map((key) => (
               <button
                 key={key}
@@ -61,13 +62,13 @@ export function MemberProfile({ person }: { person: CommunityPerson }) {
                   range === key ? "bg-cream text-navy" : "border border-cream/20 text-cream/70"
                 }`}
               >
-                {key === "max" ? "Max" : key}
+                {t(key === "max" ? "Max" : key === "weekly" ? "Weekly" : "Monthly")}
               </button>
             ))}
           </div>
         </div>
         <div className="mt-4">
-          <RaisedArea data={memberSeries(person, range)} />
+          <RaisedArea data={memberSeries(person, range)} valueLabel={t("Invested")} />
         </div>
         <ul className="mt-4 divide-y divide-cream/10 rounded-2xl border border-cream/10">
           {person.investments.map((item) => (

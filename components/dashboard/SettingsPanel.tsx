@@ -3,7 +3,8 @@
 import { sendCustomerService } from "@/lib/dashboard/support";
 import Link from "next/link";
 import { useEffect, useState, type FormEvent } from "react";
-import { LanguageSwitcher } from "@/components/LanguageSwitcher";
+import { PublicLanguageSwitcher } from "@/components/PublicLanguageSwitcher";
+import { useT } from "@/lib/i18n/dash/useT";
 import { useDashboard } from "@/components/dashboard/DashboardProvider";
 
 const KEY = "chesstate_a11y";
@@ -48,6 +49,7 @@ const TOPIC_LABELS: Record<string, string> = {
 };
 
 export function SettingsPanel() {
+  const t = useT();
   const { role, state } = useDashboard();
   const [prefs, setPrefs] = useState<A11y>(defaults);
   const [topic, setTopic] = useState("account");
@@ -94,8 +96,8 @@ export function SettingsPanel() {
     if (!result.ok) {
       setError(
         result.error === "missing_email"
-          ? "Add your email on the join list first so we can reply."
-          : "We could not send this to customer service. Please try again.",
+          ? t("Add your email on the join list first so we can reply.")
+          : t("We could not send this to customer service. Please try again."),
       );
       return;
     }
@@ -107,22 +109,21 @@ export function SettingsPanel() {
     <div className="space-y-10">
       <header>
         <p className="eyebrow text-gold/70">
-          {role === "entrepreneur" ? "Entrepreneur desk" : "Investor desk"}
+          {role === "entrepreneur" ? t("Developer desk") : t("Investor desk")}
         </p>
         <h1 className="mt-3 font-serif text-[32px] tracking-[-0.01em] text-cream sm:text-[38px]">
-          Settings
+          {t("Settings")}
         </h1>
       </header>
 
       <section className="space-y-4 rounded-2xl border border-cream/10 p-5 sm:p-6">
-        <h2 className="font-serif text-[22px] text-cream">Accessibility</h2>
+        <h2 className="font-serif text-[22px] text-cream">{t("Accessibility")}</h2>
         <p className="font-sans text-[14px] leading-relaxed text-cream/55">
-          Built for low vision, motion sensitivity, and easier reading. These
-          sit on top of keyboard access and visible focus, which stay on.
+          {t("Built for low vision, motion sensitivity, and easier reading. These sit on top of keyboard access and visible focus, which stay on.")}
         </p>
 
         <fieldset className="border-0 p-0">
-          <legend className="font-sans text-sm text-cream/70">Text size</legend>
+          <legend className="font-sans text-sm text-cream/70">{t("Text size")}</legend>
           <div className="mt-2 flex flex-wrap gap-2">
             {(
               [
@@ -139,76 +140,75 @@ export function SettingsPanel() {
                   prefs.text === value ? "bg-cream text-navy" : "border border-cream/20 text-cream"
                 }`}
               >
-                {label}
+                {t(label)}
               </button>
             ))}
           </div>
         </fieldset>
 
         <Toggle
-          label="High contrast"
-          help="Stronger cream on near-black, for low vision."
+          label={t("High contrast")}
+          help={t("Stronger cream on near-black, for low vision.")}
           checked={prefs.contrast}
           onChange={(contrast) => update({ ...prefs, contrast })}
         />
         <Toggle
-          label="Readable type"
-          help="Switches body text to Verdana, which many low-vision readers find clearer than a thin sans."
+          label={t("Readable type")}
+          help={t("Switches body text to Verdana, which many low-vision readers find clearer than a thin sans.")}
           checked={prefs.readable}
           onChange={(readable) => update({ ...prefs, readable })}
         />
         <Toggle
-          label="Roomier spacing"
-          help="More line height and space between lines of copy."
+          label={t("Roomier spacing")}
+          help={t("More line height and space between lines of copy.")}
           checked={prefs.spacing}
           onChange={(spacing) => update({ ...prefs, spacing })}
         />
         <Toggle
-          label="Underline links"
-          help="Links stay obvious without relying on colour alone."
+          label={t("Underline links")}
+          help={t("Links stay obvious without relying on colour alone.")}
           checked={prefs.links}
           onChange={(links) => update({ ...prefs, links })}
         />
         <Toggle
-          label="Reduce motion"
-          help="Turns off chart and page animation. Also respects your system setting."
+          label={t("Reduce motion")}
+          help={t("Turns off chart and page animation. Also respects your system setting.")}
           checked={prefs.motion}
           onChange={(motion) => update({ ...prefs, motion })}
         />
         <Toggle
-          label="Strong focus ring"
-          help="A thick outline on the control you are on, for keyboard and switch users."
+          label={t("Strong focus ring")}
+          help={t("A thick outline on the control you are on, for keyboard and switch users.")}
           checked={prefs.focus}
           onChange={(focus) => update({ ...prefs, focus })}
         />
       </section>
 
       <section className="space-y-4 rounded-2xl border border-cream/10 p-5 sm:p-6">
-        <h2 className="font-serif text-[22px] text-cream">Customer service</h2>
+        <h2 className="font-serif text-[22px] text-cream">{t("Customer service")}</h2>
         <p className="font-sans text-[14px] text-cream/55">
-          Write to us at support@chesstate.com, or send a note here. We aim to
-          reply within two working days, Sunday to Thursday, Gulf time.
+          {t("Write to us at support@chesstate.com, or send a note here. We aim to reply within two working days, Sunday to Thursday, Gulf time.")}
         </p>
         {sent ? (
-          <p className="font-sans text-[15px] text-cream">Received. We will reply to {state.profile.email}.</p>
+          <p className="font-sans text-[15px] text-cream">{t("Received. We will reply to {email}.", { email: state.profile.email })}</p>
         ) : (
           <form onSubmit={submitSupport} className="space-y-3">
             <label className="block font-sans text-sm text-cream/70">
-              Topic
+              {t("Topic")}
               <select
                 value={topic}
                 onChange={(event) => setTopic(event.target.value)}
                 className="mt-2 min-h-[44px] w-full rounded-full border border-cream/20 bg-[#081424] px-4 text-cream"
               >
-                <option value="account">Account</option>
-                <option value="payment">Payments</option>
-                <option value="project">A project</option>
-                <option value="access">Accessibility</option>
-                <option value="other">Something else</option>
+                {Object.entries(TOPIC_LABELS).map(([value, label]) => (
+                  <option key={value} value={value}>
+                    {t(label)}
+                  </option>
+                ))}
               </select>
             </label>
             <label className="block font-sans text-sm text-cream/70">
-              Message
+              {t("Message")}
               <textarea
                 required
                 value={message}
@@ -227,37 +227,35 @@ export function SettingsPanel() {
               disabled={sending}
               className="min-h-[44px] rounded-full bg-cream px-6 font-sans text-[15px] font-medium text-navy disabled:opacity-60"
             >
-              {sending ? "Sending…" : "Send"}
+              {sending ? t("Sending…") : t("Send")}
             </button>
           </form>
         )}
       </section>
 
       <section className="space-y-4 rounded-2xl border border-cream/10 p-5 sm:p-6">
-        <h2 className="font-serif text-[22px] text-cream">Preferences</h2>
+        <h2 className="font-serif text-[22px] text-cream">{t("Preferences")}</h2>
         <div className="flex items-center justify-between gap-4">
           <div>
-            <p className="font-sans text-[15px] text-cream">Language</p>
-            <p className="font-sans text-[13px] text-cream/45">Applies across the public site and this platform.</p>
+            <p className="font-sans text-[15px] text-cream">{t("Language")}</p>
+            <p className="font-sans text-[13px] text-cream/45">{t("Applies across the public site and this platform.")}</p>
           </div>
-          <LanguageSwitcher tone="light" />
+          <PublicLanguageSwitcher tone="light" />
         </div>
         <Toggle
-          label="Email updates"
-          help="Project news and account messages. You can turn this off any time."
+          label={t("Email updates")}
+          help={t("Project news and account messages. You can turn this off any time.")}
           checked={notify}
           onChange={setNotify}
         />
         <p className="font-sans text-[13px] leading-relaxed text-cream/40">
-          This preview keeps your balance, stakes, and settings on this device
-          only. Nothing is sold. ChesState does not offer the product in the
-          United States.{" "}
+          {t("This preview keeps your balance, stakes, and settings on this device only. Nothing is sold. ChesState does not offer the product in the United States.")}{" "}
           <Link href="/legal/privacy" className="underline underline-offset-2">
-            Privacy
+            {t("Privacy")}
           </Link>
           {" · "}
           <Link href="/legal/terms" className="underline underline-offset-2">
-            Terms
+            {t("Terms")}
           </Link>
           {" · "}
           <Link href="/admin/registrants" className="underline underline-offset-2">

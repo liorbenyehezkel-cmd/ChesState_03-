@@ -4,6 +4,7 @@ import { useState, type FormEvent } from "react";
 import { useDashboard } from "@/components/dashboard/DashboardProvider";
 import { loadContact } from "@/lib/dashboard/contact";
 import type { KycStatus } from "@/lib/dashboard/types";
+import { useT } from "@/lib/i18n/dash/useT";
 
 const ID_TYPES = [
   { value: "passport", label: "Passport" },
@@ -14,6 +15,7 @@ const ID_TYPES = [
 type IdType = (typeof ID_TYPES)[number]["value"];
 
 function StatusBadge({ status }: { status: KycStatus }) {
+  const t = useT();
   const map: Record<KycStatus, { label: string; className: string }> = {
     unverified: {
       label: "Not verified",
@@ -37,12 +39,13 @@ function StatusBadge({ status }: { status: KycStatus }) {
     <span
       className={`inline-flex items-center rounded-full px-3 py-1 font-sans text-[12px] font-medium ${className}`}
     >
-      {label}
+      {t(label)}
     </span>
   );
 }
 
 export function KycPanel() {
+  const t = useT();
   const { state, kyc } = useDashboard();
   const kycStatus = state.profile.kycStatus;
 
@@ -69,7 +72,7 @@ export function KycPanel() {
   function handleSubmit(event: FormEvent) {
     event.preventDefault();
     if (!fullName.trim() || !dateOfBirth || !nationality.trim() || !idNumber.trim()) {
-      setError("Please fill in all fields.");
+      setError(t("Please fill in all fields."));
       return;
     }
     setError("");
@@ -101,20 +104,19 @@ export function KycPanel() {
   return (
     <section className="space-y-4 rounded-2xl border border-cream/10 p-5 sm:p-6">
       <div className="flex items-center justify-between gap-4">
-        <h2 className="font-serif text-[22px] text-cream">Identity verification</h2>
+        <h2 className="font-serif text-[22px] text-cream">{t("Identity verification")}</h2>
         <StatusBadge status={kycStatus} />
       </div>
 
       {kycStatus === "verified" && (
         <p className="font-sans text-[14px] leading-relaxed text-cream/60">
-          Your identity has been verified. You have full access to the platform.
+          {t("Your identity has been verified. You have full access to the platform.")}
         </p>
       )}
 
       {kycStatus === "pending" && (
         <p className="font-sans text-[14px] leading-relaxed text-cream/60">
-          Your documents are under review. We&apos;ll notify you as soon as verification
-          is complete — typically within 1–2 business days.
+          {t("Your documents are under review. We'll notify you as soon as verification is complete, typically within 1 to 2 business days.")}
         </p>
       )}
 
@@ -122,14 +124,12 @@ export function KycPanel() {
         <>
           {kycStatus === "rejected" && (
             <p className="font-sans text-[14px] leading-relaxed text-[#F3B0A8]/80">
-              Your previous submission was not approved. Please check your details and
-              try again.
+              {t("Your previous submission was not approved. Please check your details and try again.")}
             </p>
           )}
           {kycStatus === "unverified" && (
             <p className="font-sans text-[14px] leading-relaxed text-cream/60">
-              Verify your identity to unlock investing. We only ask for the basics —
-              no document uploads in the pilot.
+              {t("Verify your identity to unlock investing. We only ask for the basics, with no document uploads in the pilot.")}
             </p>
           )}
           <button
@@ -137,7 +137,7 @@ export function KycPanel() {
             onClick={openForm}
             className="inline-flex min-h-[44px] items-center justify-center rounded-full bg-cream px-6 font-sans text-[14px] font-medium text-navy transition hover:bg-white"
           >
-            {kycStatus === "rejected" ? "Resubmit details" : "Start verification"}
+            {kycStatus === "rejected" ? t("Resubmit details") : t("Start verification")}
           </button>
         </>
       )}
@@ -145,19 +145,19 @@ export function KycPanel() {
       {(kycStatus === "unverified" || kycStatus === "rejected") && phase === "form" && (
         <form onSubmit={handleSubmit} className="space-y-4">
           <label className="block font-sans text-sm text-cream/70">
-            Full name
+            {t("Full name")}
             <input
               type="text"
               autoComplete="name"
               value={fullName}
               onChange={(e) => setFullName(e.target.value)}
-              placeholder="As it appears on your ID"
+              placeholder={t("As it appears on your ID")}
               className="mt-2 min-h-[44px] w-full rounded-full border border-cream/20 bg-cream/[0.04] px-4 font-sans text-[14px] text-cream placeholder:text-cream/35 focus:outline-none focus:ring-1 focus:ring-cream/40"
             />
           </label>
 
           <label className="block font-sans text-sm text-cream/70">
-            Date of birth
+            {t("Date of birth")}
             <input
               type="date"
               value={dateOfBirth}
@@ -167,19 +167,19 @@ export function KycPanel() {
           </label>
 
           <label className="block font-sans text-sm text-cream/70">
-            Nationality
+            {t("Nationality")}
             <input
               type="text"
               autoComplete="country-name"
               value={nationality}
               onChange={(e) => setNationality(e.target.value)}
-              placeholder="e.g. Emirati, British, Indian"
+              placeholder={t("e.g. Emirati, British, Indian")}
               className="mt-2 min-h-[44px] w-full rounded-full border border-cream/20 bg-cream/[0.04] px-4 font-sans text-[14px] text-cream placeholder:text-cream/35 focus:outline-none focus:ring-1 focus:ring-cream/40"
             />
           </label>
 
           <fieldset className="border-0 p-0">
-            <legend className="font-sans text-sm text-cream/70">ID type</legend>
+            <legend className="font-sans text-sm text-cream/70">{t("ID type")}</legend>
             <div className="mt-2 flex flex-wrap gap-2">
               {ID_TYPES.map(({ value, label }) => (
                 <button
@@ -192,19 +192,19 @@ export function KycPanel() {
                       : "border border-cream/20 text-cream hover:border-cream/40"
                   }`}
                 >
-                  {label}
+                  {t(label)}
                 </button>
               ))}
             </div>
           </fieldset>
 
           <label className="block font-sans text-sm text-cream/70">
-            ID number
+            {t("ID number")}
             <input
               type="text"
               value={idNumber}
               onChange={(e) => setIdNumber(e.target.value)}
-              placeholder="Document number"
+              placeholder={t("Document number")}
               className="mt-2 min-h-[44px] w-full rounded-full border border-cream/20 bg-cream/[0.04] px-4 font-sans text-[14px] text-cream placeholder:text-cream/35 focus:outline-none focus:ring-1 focus:ring-cream/40"
             />
           </label>
@@ -216,8 +216,7 @@ export function KycPanel() {
           )}
 
           <p className="font-sans text-[12px] leading-relaxed text-cream/40">
-            This is a pilot submission. No documents are sent anywhere — your details
-            are stored locally until live verification is enabled.
+            {t("This is a pilot submission. No documents are sent anywhere. Your details are stored locally until live verification is enabled.")}
           </p>
 
           <div className="flex flex-wrap gap-3">
@@ -225,14 +224,14 @@ export function KycPanel() {
               type="submit"
               className="inline-flex min-h-[44px] items-center justify-center rounded-full bg-cream px-6 font-sans text-[14px] font-medium text-navy transition hover:bg-white"
             >
-              Submit for review
+              {t("Submit for review")}
             </button>
             <button
               type="button"
               onClick={() => setPhase("idle")}
               className="inline-flex min-h-[44px] items-center justify-center rounded-full border border-cream/20 px-6 font-sans text-[14px] text-cream transition hover:border-cream/40"
             >
-              Cancel
+              {t("Cancel")}
             </button>
           </div>
         </form>

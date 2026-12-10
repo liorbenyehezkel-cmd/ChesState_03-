@@ -79,7 +79,7 @@ export function AssetsTable() {
                   </button>
                   <a
                     className="text-cream/80 underline underline-offset-4"
-                    href={`mailto:?subject=${encodeURIComponent(`Ownership record — ${row.projectTitle}`)}&body=${encodeURIComponent(
+                    href={`mailto:?subject=${encodeURIComponent(`Ownership record: ${row.projectTitle}`)}&body=${encodeURIComponent(
                       contractBody(row.projectTitle, row.amountUsd, row.shareLabel, row.projectSlug),
                     )}`}
                   >
@@ -102,7 +102,7 @@ function tokenTicker(slug: string) {
 function contractBody(title: string, amount: number, share: string, slug: string) {
   const ticker = tokenTicker(slug);
   return [
-    "ChesState — Digital Ownership Contract",
+    "ChesState: Digital Ownership Contract",
     "",
     `Project: ${title}`,
     `Token: ${ticker} (ERC-20 fraction)`,
@@ -138,7 +138,7 @@ function downloadContract(title: string, amount: number, share: string, slug: st
     <tr><td>Contract status</td><td>Held in smart contract escrow</td></tr>
     <tr><td>Settlement</td><td>USDC · On-chain</td></tr>
   </table>
-  <p class="disclaimer">This document is a digitally signed record of your fractional ownership interest. Funds are held in a property-specific smart contract escrow and auto-released or auto-refunded based on whether the raise target is met. This is not a security certificate and is not transferable until ChesState receives full regulatory approval from VARA. Pilot phase — sample listing only.</p>
+  <p class="disclaimer">This document is a digitally signed record of your fractional ownership interest. Funds are held in a property-specific smart contract escrow and auto-released or auto-refunded based on whether the raise target is met. This is not a security certificate and is not transferable until ChesState receives full regulatory approval from VARA. Pilot phase. Sample listing only.</p>
   <p class="disclaimer">Print this page to save a PDF copy.</p>
   </body></html>`;
   const blob = new Blob([html], { type: "text/html" });

@@ -248,3 +248,23 @@ html[data-a11y-motion="reduce"] *::after {
     transition-duration: 0.01ms !important;
   }
 }
+
+/* Platform side rail on the light developer desk. */
+.dashboard-shell[data-role="entrepreneur"] .dash-sidebar {
+  background: #efebe1 !important;
+}
+
+.dashboard-shell[data-role="entrepreneur"] .dash-sidebar [aria-current="page"] .text-gold {
+  color: #9a7a2e !important;
+}
+
+/* The platform is drawn at 90% so more fits on screen. */
+.dashboard-shell {
+  zoom: 0.9;
+}
+.dashboard-shell {
+  min-height: calc(100vh / 0.9);
+}
+.dashboard-shell .dash-sidebar {
+  height: calc(100vh / 0.9 - 68px);
+}

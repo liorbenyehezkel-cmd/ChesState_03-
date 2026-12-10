@@ -2,8 +2,10 @@
 
 import { useState } from "react";
 import { indexIntro, indexNotice } from "@/lib/dashboard/indexCopy";
+import { useT } from "@/lib/i18n/dash/useT";
 
 export function IndexNote() {
+  const t = useT();
   const [open, setOpen] = useState(false);
 
   return (
@@ -17,13 +19,13 @@ export function IndexNote() {
         <span className="grid h-6 w-6 place-items-center rounded-full border border-gold/50 font-serif text-[14px] text-gold">
           i
         </span>
-        Index Button
+        {t("Index Note")}
       </button>
       {open && (
         <div className="mt-4 max-w-[68ch] rounded-2xl border border-gold/25 bg-gold/[0.06] p-5 sm:p-6">
-          <h2 className="font-serif text-[22px] text-cream">Index note</h2>
-          <p className="mt-3 font-sans text-[14px] leading-relaxed text-cream/75">{indexIntro}</p>
-          <p className="mt-3 font-sans text-[14px] leading-relaxed text-cream/70">{indexNotice}</p>
+          <h2 className="font-serif text-[22px] text-cream">{t("Index Note")}</h2>
+          <p className="mt-3 font-sans text-[14px] leading-relaxed text-cream/75">{t(indexIntro)}</p>
+          <p className="mt-3 font-sans text-[14px] leading-relaxed text-cream/70">{t(indexNotice)}</p>
         </div>
       )}
     </div>
