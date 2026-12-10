@@ -4,7 +4,7 @@ import { DeveloperProfile } from "@/components/dashboard/DeveloperProfile";
 import { InvestFlow } from "@/components/dashboard/InvestFlow";
 import { ProjectDescription } from "@/components/dashboard/ProjectDescription";
 import { ProjectGallery } from "@/components/dashboard/ProjectGallery";
-import { ProjectTabs } from "@/components/dashboard/ProjectTabs";
+import { InvestorInsights } from "@/components/dashboard/InvestorInsights";
 import { localizeProject } from "@/lib/dashboard/projectCopy";
 import { projectBySlug } from "@/lib/dashboard/projects";
 import { fundingPercent, money } from "@/lib/dashboard/types";
@@ -86,20 +86,19 @@ export default function ProjectPage({ params }: { params: { slug: string } }) {
           </h1>
         </div>
 
-        <ProjectTabs
-          tabs={[
-            { id: "overview", label: t("Overview"), content: overview },
-            {
-              id: "developer",
-              label: t("About the Developer"),
-              content: <DeveloperProfile developer={project.developer} t={t} />,
-            },
-          ]}
-        />
+        {overview}
+
+        <DeveloperProfile developer={project.developer} />
       </div>
 
+      <InvestorInsights project={project} />
+
+      <section>
+        <InvestFlow project={project} />
+      </section>
+
       {project.updates.length > 0 && (
-        <section className="mx-auto max-w-2xl">
+        <section>
           <h2 className="text-center font-serif text-[26px] text-cream">{t("Project updates")}</h2>
           <ol className="mt-6 space-y-3">
             {project.updates.map((update) => (
@@ -118,9 +117,6 @@ export default function ProjectPage({ params }: { params: { slug: string } }) {
         </section>
       )}
 
-      <section className="border-t border-cream/10 pt-10">
-        <InvestFlow project={project} />
-      </section>
     </div>
   );
 }

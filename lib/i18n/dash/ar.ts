@@ -677,4 +677,122 @@ export const ar: Record<string, string> = {
     "صُمّم مؤشر ChesState للمبتدئين، ويجعل الاستثمار العقاري في متناول الجميع عبر محفظتنا المُدارة (تُطبَّق رسوم إدارة).",
   "Important Notice: All yields, funding bars, and prices shown are purely illustrative mockups of post-licensing listings. They are not forecasts or guarantees. Property values can fall, funding targets may miss their deadlines, and tenant vacancies can occur. ChesState is not currently authorized to accept investment funds in the UAE, and nothing displayed here constitutes a formal offer. Read our FAQs before treating any figure as a definitive plan.":
     "إشعار مهم: جميع العوائد وأشرطة التمويل والأسعار المعروضة نماذج توضيحية بحتة لإدراجات ما بعد الترخيص. ليست توقعات أو ضمانات. قد تنخفض قيمة العقارات، وقد تفوت أهداف التمويل مواعيدها، وقد تحدث فترات شغور. ChesState غير مرخصة حالياً لقبول أموال الاستثمار في الإمارات، ولا يُعد أي شيء معروض هنا عرضاً رسمياً. اقرأ الأسئلة الشائعة قبل اعتبار أي رقم خطة نهائية.",
+  "Investor insights":
+    "رؤى للمستثمرين",
+  "Charts on returns, the area, the raise and the risks":
+    "رسوم بيانية عن العائد والمنطقة والتمويل والمخاطر",
+  "All figures in this section are illustrative. Real estate can lose value and raises can miss their dates.":
+    "جميع الأرقام في هذا القسم توضيحية. قد تنخفض قيمة العقارات وقد يفوت التمويل موعده.",
+  "Cautious":
+    "متحفظ",
+  "Base":
+    "أساسي",
+  "Optimistic":
+    "متفائل",
+  "What if I invest…":
+    "ماذا لو استثمرت…",
+  "Years held":
+    "سنوات الاحتفاظ",
+  "Fit-out and finishes":
+    "التشطيبات",
+  "Shared floors":
+    "الطوابق المشتركة",
+  "Reserve":
+    "احتياطي",
+  "Fees and legal":
+    "الرسوم والشؤون القانونية",
+  "Marketing and leasing":
+    "التسويق والتأجير",
+  "Where the money goes":
+    "أين تذهب الأموال",
+  "How the {amount} raise is split.":
+    "كيف يتوزع تمويل {amount}.",
+  "Price per sq ft, area vs city":
+    "سعر القدم المربعة، المنطقة مقابل المدينة",
+  "Average sale price, AED per sq ft.":
+    "متوسط سعر البيع بالدرهم لكل قدم مربعة.",
+  "{city} average":
+    "متوسط {city}",
+  "Raise momentum":
+    "زخم التمويل",
+  "New investors per week, last 8 weeks.":
+    "مستثمرون جدد أسبوعياً، آخر 8 أسابيع.",
+  "Rent in the area":
+    "الإيجارات في المنطقة",
+  "Average yearly rent per unit type, AED thousands.":
+    "متوسط الإيجار السنوي حسب نوع الوحدة، بآلاف الدراهم.",
+  "1 bed":
+    "غرفة واحدة",
+  "2 bed":
+    "غرفتان",
+  "3 bed":
+    "3 غرف",
+  "Title search":
+    "التحقق من الملكية",
+  "Fit-out contract":
+    "عقد التشطيبات",
+  "Raise open":
+    "التمويل مفتوح",
+  "Handover":
+    "التسليم",
+  "First rent":
+    "أول إيجار",
+  "Project timeline":
+    "الجدول الزمني للمشروع",
+  "You are here":
+    "أنت هنا",
+  "Construction":
+    "البناء",
+  "Vacancy":
+    "الشغور",
+  "Liquidity":
+    "السيولة",
+  "Market price":
+    "سعر السوق",
+  "Low":
+    "منخفض",
+  "Medium":
+    "متوسط",
+  "High":
+    "مرتفع",
+  "Risk profile":
+    "ملف المخاطر",
+  "Where this project sits on each risk. Shorter is lower.":
+    "مستوى كل خطر في هذا المشروع. الأقصر هو الأقل.",
+  "Compared with other options":
+    "مقارنة بخيارات أخرى",
+  "Yearly yield, illustrated.":
+    "العائد السنوي، توضيحي.",
+  "This project":
+    "هذا المشروع",
+  "UAE bank deposit":
+    "وديعة بنكية في الإمارات",
+  "UAE average rental yield":
+    "متوسط عائد الإيجار في الإمارات",
+  "Metro station":
+    "محطة المترو",
+  "Beach":
+    "الشاطئ",
+  "Shopping mall":
+    "مركز تسوق",
+  "Nearest school":
+    "أقرب مدرسة",
+  "Hospital":
+    "مستشفى",
+  "Business district":
+    "الحي التجاري",
+  "{n} min walk":
+    "{n} دقائق سيراً",
+  "{n} min drive":
+    "{n} دقائق بالسيارة",
+  "What's nearby":
+    "ماذا يوجد بالقرب",
+  "Summary":
+    "الملخص",
+  "You invest":
+    "تستثمر",
+  "Payment method":
+    "طريقة الدفع",
+  "Minimum stake":
+    "الحد الأدنى للحصة",
 };

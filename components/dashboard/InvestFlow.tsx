@@ -180,31 +180,24 @@ export function InvestFlow({ project }: { project: Project }) {
         </div>
       )}
 
-      <form onSubmit={handleSubmit} className="dash-card p-5 sm:p-8">
-        <div className="flex flex-wrap items-end justify-between gap-3">
-          <div>
-            <p className="eyebrow text-gold/70">{t("Add a stake")}</p>
-            <h2 className="mt-2 font-serif text-[26px] text-cream sm:text-[30px]">
-              {t("Invest in {title}", { title: project.title })}
-            </h2>
-          </div>
-          <p className="font-sans text-[13px] text-cream/50">
-            {t("From {min} · illustrated yield {yield}%, not a forecast", {
-              min: money(project.minStakeUsd),
-              yield: project.expectedYield,
-            })}
-          </p>
-        </div>
+      <form onSubmit={handleSubmit} className="dash-card p-5 sm:p-7">
+        <p className="eyebrow text-gold/70">{t("Add a stake")}</p>
+        <h2 className="mt-2 font-serif text-[26px] text-cream sm:text-[30px]">
+          {t("Invest in {title}", { title: project.title })}
+        </h2>
 
-        <div className="mt-6 grid gap-8 lg:grid-cols-2">
-          <div>
-            <label className="block font-sans text-sm text-cream/70">
-              {t("Amount")}
+        <div className="mt-6 grid items-start gap-6 lg:grid-cols-[minmax(0,1fr)_360px]">
+          <div className="space-y-6">
+            <div>
+              <label htmlFor="stake-amount" className="block font-sans text-sm text-cream/70">
+                {t("Amount")}
+              </label>
               <div className="relative mt-2">
                 <span className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 font-sans text-[17px] text-cream/45">
                   $
                 </span>
                 <input
+                  id="stake-amount"
                   type="number"
                   min={project.minStakeUsd}
                   step="0.01"
@@ -216,29 +209,33 @@ export function InvestFlow({ project }: { project: Project }) {
                   className="dash-input min-h-[52px] w-full !pl-9 text-[17px]"
                 />
               </div>
-            </label>
-            <div className="mt-3 flex flex-wrap gap-2">
-              {[25, 100, 500, 1000].map((preset) => (
-                <button
-                  key={preset}
-                  type="button"
-                  onClick={() => setAmount(String(preset))}
-                  className="min-h-[36px] rounded-full border border-cream/15 px-3.5 font-sans text-[13px] text-cream/70 transition hover:border-cream/35 hover:text-cream"
-                >
-                  {money(preset)}
-                </button>
-              ))}
+              <div className="mt-3 flex flex-wrap gap-2">
+                {[25, 100, 500, 1000].map((preset) => (
+                  <button
+                    key={preset}
+                    type="button"
+                    onClick={() => setAmount(String(preset))}
+                    className={`min-h-[38px] rounded-full border px-4 font-sans text-[13px] transition ${
+                      numeric === preset
+                        ? "border-cream/45 bg-cream/[0.08] text-cream"
+                        : "border-cream/15 text-cream/70 hover:border-cream/35 hover:text-cream"
+                    }`}
+                  >
+                    {money(preset)}
+                  </button>
+                ))}
+              </div>
             </div>
 
-            <fieldset className="mt-6 border-0 p-0">
+            <fieldset className="border-0 p-0">
               <legend className="font-sans text-sm text-cream/70">{t("Pay with")}</legend>
               <div className="mt-2 grid gap-2 sm:grid-cols-2">
                 {METHODS.map(([value, label]) => (
                   <label
                     key={value}
-                    className={`flex min-h-[48px] cursor-pointer items-center gap-3 rounded-full border px-4 text-[14px] text-cream transition duration-200 ${
+                    className={`flex min-h-[50px] cursor-pointer items-center gap-3 rounded-2xl border px-4 text-[14px] text-cream transition duration-200 ${
                       method === value
-                        ? "border-cream/40 bg-cream/[0.08]"
+                        ? "border-cream/45 bg-cream/[0.08]"
                         : "border-cream/15 hover:border-cream/30"
                     } ${value === "crypto" ? "sm:col-span-2" : ""}`}
                   >
@@ -257,15 +254,37 @@ export function InvestFlow({ project }: { project: Project }) {
             </fieldset>
           </div>
 
-          <div className="flex flex-col">
-            <div className="flex gap-2.5 rounded-2xl border border-[#3EA88C]/20 bg-[#3EA88C]/[0.06] p-4">
+          <aside className="rounded-2xl border border-cream/10 bg-[#06101E] p-5">
+            <p className="font-sans text-[12px] uppercase tracking-[0.1em] text-cream/45">{t("Summary")}</p>
+            <dl className="mt-3 space-y-2.5 font-sans text-[14px]">
+              <div className="flex justify-between gap-3">
+                <dt className="text-cream/60">{t("You invest")}</dt>
+                <dd className="tabular-nums text-cream">
+                  {amount.trim() && Number.isFinite(numeric) ? money(numeric) : "-"}
+                </dd>
+              </div>
+              <div className="flex justify-between gap-3">
+                <dt className="text-cream/60">{t("Payment method")}</dt>
+                <dd className="text-cream">{t(METHODS.find(([value]) => value === method)?.[1] ?? "")}</dd>
+              </div>
+              <div className="flex justify-between gap-3">
+                <dt className="text-cream/60">{t("Minimum stake")}</dt>
+                <dd className="tabular-nums text-cream">{money(project.minStakeUsd)}</dd>
+              </div>
+              <div className="flex justify-between gap-3">
+                <dt className="text-cream/60">{t("Illustrated yield")}</dt>
+                <dd className="tabular-nums text-cream">{project.expectedYield}%</dd>
+              </div>
+            </dl>
+
+            <div className="mt-4 flex gap-2.5 rounded-xl border border-[#3EA88C]/20 bg-[#3EA88C]/[0.06] p-3.5">
               <span aria-hidden="true" className="mt-0.5 shrink-0 text-[#3EA88C]">
-                <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                <svg width="15" height="15" viewBox="0 0 16 16" fill="none">
                   <circle cx="8" cy="8" r="7" stroke="currentColor" strokeWidth="1.5"/>
                   <path d="M8 7v4M8 5.5v.5" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round"/>
                 </svg>
               </span>
-              <p className="font-sans text-[13px] leading-relaxed text-cream/70">
+              <p className="font-sans text-[12px] leading-relaxed text-cream/70">
                 {method === "crypto"
                   ? t("Send USDC from your own wallet straight into the property's smart contract escrow. Funds are auto-released to the developer when the raise target is met, or auto-refunded to your wallet if it isn't.")
                   : t("Your payment is converted to USDC through our secure on-ramp partners and locked directly into the property's smart contract escrow. Funds are auto-released to the developer when the raise target is met, or auto-refunded to your embedded wallet if it isn't.")}
@@ -278,32 +297,30 @@ export function InvestFlow({ project }: { project: Project }) {
               </p>
             )}
 
-            <div className="mt-auto pt-6">
-              <Button type="submit" variant="cream" className="w-full">
-                {amount.trim() && Number.isFinite(numeric)
-                  ? t("Send {amount}", { amount: money(numeric) })
-                  : t("Send")}
-              </Button>
-              <p className="mt-3 font-sans text-[12px] leading-relaxed text-cream/40">
-                {t("Confirming registers a request. Nothing is taken until ChesState is authorised to accept it.")}
-              </p>
+            <Button type="submit" variant="cream" className="mt-5 w-full">
+              {amount.trim() && Number.isFinite(numeric)
+                ? t("Send {amount}", { amount: money(numeric) })
+                : t("Send")}
+            </Button>
+            <p className="mt-3 font-sans text-[12px] leading-relaxed text-cream/45">
+              {t("Confirming registers a request. Nothing is taken until ChesState is authorised to accept it.")}
+            </p>
 
-              <button
-                type="button"
-                aria-expanded={noticeOpen}
-                onClick={() => setNoticeOpen((value) => !value)}
-                className="mt-4 font-sans text-[12px] text-gold/70 transition hover:text-gold"
-              >
-                {noticeOpen ? t("Hide important notice") : t("Important notice")}
-              </button>
-              {noticeOpen ? (
-                <div className="mt-3 rounded-2xl border border-gold/25 bg-gold/[0.06] p-4">
-                  <p className="font-sans text-[13px] leading-relaxed text-cream/75">{t(indexIntro)}</p>
-                  <p className="mt-3 font-sans text-[13px] leading-relaxed text-cream/70">{t(indexNotice)}</p>
-                </div>
-              ) : null}
-            </div>
-          </div>
+            <button
+              type="button"
+              aria-expanded={noticeOpen}
+              onClick={() => setNoticeOpen((value) => !value)}
+              className="mt-3 font-sans text-[12px] text-gold/80 transition hover:text-gold"
+            >
+              {noticeOpen ? t("Hide important notice") : t("Important notice")}
+            </button>
+            {noticeOpen ? (
+              <div className="mt-3 rounded-xl border border-gold/25 bg-gold/[0.06] p-3.5">
+                <p className="font-sans text-[12px] leading-relaxed text-cream/75">{t(indexIntro)}</p>
+                <p className="mt-2 font-sans text-[12px] leading-relaxed text-cream/70">{t(indexNotice)}</p>
+              </div>
+            ) : null}
+          </aside>
         </div>
       </form>
     </>

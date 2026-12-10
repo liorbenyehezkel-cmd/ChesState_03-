@@ -661,4 +661,118 @@ export const es: Record<string, string> = {
     "Pensado para principiantes, el Índice ChesState hace accesible la inversión inmobiliaria a través de nuestra cartera gestionada (se aplican comisiones de gestión).",
   "Important Notice: All yields, funding bars, and prices shown are purely illustrative mockups of post-licensing listings. They are not forecasts or guarantees. Property values can fall, funding targets may miss their deadlines, and tenant vacancies can occur. ChesState is not currently authorized to accept investment funds in the UAE, and nothing displayed here constitutes a formal offer. Read our FAQs before treating any figure as a definitive plan.":
     "Aviso importante: todas las rentabilidades, barras de financiación y precios mostrados son maquetas ilustrativas de cómo serían los proyectos tras obtener la licencia. No son previsiones ni garantías. El valor de los inmuebles puede bajar, los objetivos de financiación pueden no cumplirse a tiempo y pueden quedar inmuebles sin inquilinos. ChesState no está autorizada actualmente para aceptar fondos de inversión en los EAU, y nada de lo que se muestra constituye una oferta formal. Lee nuestras preguntas frecuentes antes de tomar cualquier cifra como un plan definitivo.",
+  "Investor insights":
+    "Datos para inversores",
+  "Charts on returns, the area, the raise and the risks":
+    "Gráficos sobre rentabilidad, la zona, la financiación y los riesgos",
+  "All figures in this section are illustrative. Real estate can lose value and raises can miss their dates.":
+    "Todas las cifras de esta sección son ilustrativas. Los inmuebles pueden perder valor y las financiaciones pueden no cumplir sus plazos.",
+  "Cautious":
+    "Prudente",
+  "Optimistic":
+    "Optimista",
+  "What if I invest…":
+    "¿Y si invierto…?",
+  "Years held":
+    "Años",
+  "Fit-out and finishes":
+    "Acabados",
+  "Shared floors":
+    "Zonas comunes",
+  "Reserve":
+    "Reserva",
+  "Fees and legal":
+    "Comisiones y gastos legales",
+  "Marketing and leasing":
+    "Marketing y alquiler",
+  "Where the money goes":
+    "A dónde va el dinero",
+  "How the {amount} raise is split.":
+    "Cómo se reparten los {amount}.",
+  "Price per sq ft, area vs city":
+    "Precio por pie², zona frente a ciudad",
+  "Average sale price, AED per sq ft.":
+    "Precio medio de venta, AED por pie².",
+  "{city} average":
+    "Media de {city}",
+  "Raise momentum":
+    "Ritmo de la financiación",
+  "New investors per week, last 8 weeks.":
+    "Nuevos inversores por semana, últimas 8 semanas.",
+  "Rent in the area":
+    "Alquiler en la zona",
+  "Average yearly rent per unit type, AED thousands.":
+    "Alquiler anual medio por tipo de vivienda, miles de AED.",
+  "1 bed":
+    "1 dormitorio",
+  "2 bed":
+    "2 dormitorios",
+  "3 bed":
+    "3 dormitorios",
+  "Title search":
+    "Revisión del título",
+  "Fit-out contract":
+    "Contrato de acabados",
+  "Raise open":
+    "Financiación abierta",
+  "Handover":
+    "Entrega",
+  "First rent":
+    "Primer alquiler",
+  "Project timeline":
+    "Calendario del proyecto",
+  "You are here":
+    "Estás aquí",
+  "Construction":
+    "Construcción",
+  "Vacancy":
+    "Vacancia",
+  "Liquidity":
+    "Liquidez",
+  "Market price":
+    "Precio de mercado",
+  "Low":
+    "Bajo",
+  "Medium":
+    "Medio",
+  "High":
+    "Alto",
+  "Risk profile":
+    "Perfil de riesgo",
+  "Where this project sits on each risk. Shorter is lower.":
+    "Nivel de cada riesgo en este proyecto. Más corto es menor.",
+  "Compared with other options":
+    "Comparado con otras opciones",
+  "Yearly yield, illustrated.":
+    "Rentabilidad anual, ilustrativa.",
+  "This project":
+    "Este proyecto",
+  "UAE bank deposit":
+    "Depósito bancario en los EAU",
+  "UAE average rental yield":
+    "Rentabilidad media del alquiler en los EAU",
+  "Metro station":
+    "Estación de metro",
+  "Beach":
+    "Playa",
+  "Shopping mall":
+    "Centro comercial",
+  "Nearest school":
+    "Colegio más cercano",
+  "Business district":
+    "Distrito financiero",
+  "{n} min walk":
+    "{n} min a pie",
+  "{n} min drive":
+    "{n} min en coche",
+  "What's nearby":
+    "Qué hay cerca",
+  "Summary":
+    "Resumen",
+  "You invest":
+    "Inviertes",
+  "Payment method":
+    "Método de pago",
+  "Minimum stake":
+    "Participación mínima",
 };
